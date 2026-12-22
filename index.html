@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>トナカイと5つの塔｜5教科クリスマスRPG</title>
+<meta name="description" content="とびだす絵本の世界で、国語・数学・理科・社会・英語の問題に答えてプレゼントを取り返す、中学生のためのクリスマスゲーム。登録不要・無料。">
+<meta property="og:title" content="トナカイと5つの塔"><meta property="og:description" content="5教科の問題に答えて、プレゼントを取り返そう。中学生のためのクリスマスRPG。"><meta property="og:image" content="https://choppermoon1623-tech.github.io/tonakai-5tou/ogp.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#14233f">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Kaisei+Decol:wght@700&display=swap">
+<style>/* =========================================================
+   hm-app-ui デザイントークン（ひろふみさんのアプリ共通）
+   使い方：アプリの <style> の先頭にこのブロックをそのまま貼る。
+   変えてよいのは「アプリごとに変える」と書いた行だけ。
+   ========================================================= */
+
+/* ---------- 紙テーマ（既定：教材・校務・ツール） ---------- */
+:root{
+  /* 面 */
+  --bg:#f6f4ef;        /* ページの地。白にしない（目が疲れにくい生成り） */
+  --soft:#faf8f4;      /* セクションの地・入力欄の地 */
+  --card:#ffffff;      /* カードの面 */
+  --line:#e3dfd6;      /* 罫線 */
+  --line2:#cfc8bb;     /* 入力欄・ボタンの枠（罫線より一段濃い） */
+
+  /* 文字 */
+  --ink:#1f2430;       /* 本文 */
+  --sub:#565e6c;       /* 補助（地の上で 5:1 以上） */
+  --dim:#857d70;       /* 注記・無効（大きい文字か飾りだけに使う） */
+
+  /* アクセント（アプリごとに変える：下の色見本から1つ） */
+  --accent:#2b52b0;    /* 主ボタン・選択中・リンク */
+  --accent-ink:#ffffff;/* アクセントの上の文字 */
+  --accent-bg:#eaf0fb; /* アクセントの薄い地 */
+  --accent-dk:#1e3d87; /* ホバー・押下 */
+  --accent-text:var(--accent); /* アクセントを文字・線に使うとき（地の上で 4.5:1 以上の色） */
+
+  /* 状態（意味が決まっている色。アクセントに流用しない） */
+  --ok:#1c7a56;  --ok-bg:#e9f4ee;
+  --warn:#8a5a00;--warn-bg:#fdf3dc;
+  --ng:#b3361f;  --ng-bg:#fbebe6;
+
+  /* 形 */
+  --r:14px;            /* カード */
+  --r-sm:9px;          /* ボタン・入力欄 */
+  --r-pill:999px;      /* バッジ・チップ */
+  --r-check:4px;       /* チェックボックス */
+  --shadow:0 1px 2px rgba(30,34,44,.05),0 6px 20px rgba(30,34,44,.06);
+  --shadow-up:0 2px 4px rgba(30,34,44,.06),0 12px 32px rgba(30,34,44,.10);
+
+  /* 間隔（この6段だけ使う） */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:40px;
+
+  /* 文字サイズ（デジタル庁デザインシステム準拠：本文・UIは16px以上、14px未満は使わない） */
+  --fs-xs:14px; --fs-sm:15px; --fs:16px; --fs-lg:18px; --fs-h2:22px; --fs-h1:30px;
+  --fs-display:44px;   /* 表紙・結果発表など1画面1か所だけ。本文との差をはっきり付ける */
+  /* 行間：本文1.75（160〜175%）、見出し1.4、表・ボタンの1行は1.2 */
+  --lh:1.75; --lh-head:1.4; --lh-tight:1.2;
+  --ls:.02em;          /* 和文の字間。26px以下は2%、それより大きい見出しは0〜1% */
+
+  /* 押せる大きさ（Chromebook・iPad の指） */
+  --tap:44px;
+
+  /* 書体：本文は UD、見出しは丸みのある角ゴ */
+  --f-body:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  --f-head:"Zen Kaku Gothic New","BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;
+  --f-mono:ui-monospace,"BIZ UDGothic",Consolas,monospace;
+
+  --maxw:960px;        /* 読む画面。操作盤は 1240px まで広げてよい */
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+
+
+:root{--night:#14233f;--cream:#f7f3e9;--berry:#a8283a;--fir:#1f6b4f;--gold:#f0b64a;--bg:#14233f;--card:var(--cream);--soft:#fffdf7;--accent:var(--berry);--accent-dk:#86202e;--accent-text:var(--berry);--accent-bg:#fbe9e6;--line:#ddd3bf;--line2:#b9ad95;--ink:#1b2438;--sub:#4d566b;--f-head:"Kaisei Decol","Yu Mincho","Hiragino Mincho ProN",serif;--r:6px;--r-sm:5px;
+--koku:#a8283a;--math:#1f6796;--sci:#1f6b4f;--soc:#85590f;--eng:#b0480f;--last:#2f5c93}
+.s-koku{--c:var(--koku)}.s-math{--c:var(--math)}.s-sci{--c:var(--sci)}.s-soc{--c:var(--soc)}.s-eng{--c:var(--eng)}.s-last{--c:var(--last)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--ink);font:var(--fs)/var(--lh) var(--f-body);letter-spacing:var(--ls)}
+#cv,#flat{position:fixed;inset:0;width:100%;height:100%;display:block}#flat{display:none;background:var(--night) center/cover}
+.flat #cv{display:none}.flat #flat{display:block}#flat img{position:absolute;top:12%;height:34%}#fP{left:12%}#fE{right:12%}
+h2,h3{font-family:var(--f-head);line-height:var(--lh-head);margin:0 0 var(--s3)}h2{font-size:var(--fs-h1)}h3{font-size:var(--fs-h2);margin-top:var(--s5)}p{margin:0 0 var(--s3)}
+button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #1b63c9;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.num{font-variant-numeric:tabular-nums}.small{font-size:var(--fs-xs);color:var(--sub)}
+.btn{min-height:48px;padding:var(--s2) var(--s4);border:1.5px solid var(--line2);border-radius:var(--r-sm);background:var(--soft);font-weight:700;line-height:var(--lh-tight);transition:transform .08s,background .12s}
+.btn:active,.skill:active,.tower:active,.opt:active,.chip:active,.key:active,.gift:active{transform:translateY(2px)}
+.btn:hover:not(:disabled){background:#fff}.btn.main{background:var(--accent);border-color:var(--accent-dk);color:#fff;padding-inline:var(--s5);box-shadow:0 3px 0 var(--accent-dk)}.btn.main:hover:not(:disabled){background:#bb3346}.btn.main:active{box-shadow:none}.btn.main:disabled{background:#dcd5c5;border-color:#c5bca6;color:#5a5648;box-shadow:none}
+.btn.mini{min-height:44px;font-size:var(--fs-xs);padding:var(--s1) var(--s3)}.btn.danger{color:var(--ng);border-color:var(--ng)}.link{background:none;border:0;text-decoration:underline;color:var(--ng);min-height:44px;padding:0}
+.scr{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column}.scr>*{pointer-events:auto}
+/* 紙：はさみで切ったようなふち */
+.sheet{background:var(--cream);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#load{position:fixed;inset:0;z-index:9;display:grid;place-content:center;background:var(--night);color:var(--cream);font:700 var(--fs-h2) var(--f-head)}
+/* 表紙 */
+#title{align-items:center;justify-content:flex-end;background:var(--night)}#titleBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+#title::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b1430cc 0,#0b143000 42%,#0b143000 55%,#0b1430e6 88%);pointer-events:none}
+#logo{position:absolute;z-index:1;top:3vh;left:50%;translate:-50%;width:min(86vw,54vh);filter:drop-shadow(0 8px 14px #0008);animation:drop .7s var(--ease) both}
+.tcta{position:relative;z-index:2;text-align:center;color:#fff;padding:var(--s4) var(--s4) max(var(--s6),4vh)}.tcta .btn{font-size:var(--fs-h2);font-family:var(--f-head);min-height:64px;padding-inline:var(--s6)}.tcta p{margin:var(--s4) 0 0;text-shadow:0 1px 4px #000}
+@keyframes drop{from{opacity:0;transform:translateY(-24px) rotate(-2deg)}}
+/* 物語 */
+#story{align-items:center;justify-content:center;background:#0b1430;padding:var(--s4);overflow:auto}#story .sheet{max-width:960px;width:100%;padding:var(--s3);border-radius:var(--r);box-shadow:0 18px 50px #0009;margin:auto}#story img{width:100%;max-height:56vh;object-fit:cover;display:block;border-radius:3px}
+#storyText{font-size:var(--fs-lg);padding:var(--s4) var(--s3) 0}#story .row{padding:0 var(--s3) var(--s2)}
+.row{display:flex;gap:var(--s3);justify-content:flex-end;flex-wrap:wrap}.col{display:grid;gap:var(--s3)}
+/* 上の帯 */
+.top{display:flex;gap:var(--s3);align-items:center;justify-content:space-between;padding:var(--s3) var(--s4);color:#fff}.top .btn{background:#0d1a33d9;border-color:#ffffff55;color:#fff}.top .btn:hover:not(:disabled){background:#22355c}
+.pill{background:#0d1a33d9;border-radius:var(--r-pill);padding:var(--s2) var(--s4);line-height:var(--lh-tight)}.pill b{font-size:var(--fs-h2);color:#ffd27a}
+/* 地図 */
+.base{margin-top:auto;padding:var(--s4) max(var(--s4),calc((100vw - 1120px)/2)) max(var(--s4),env(safe-area-inset-bottom));box-shadow:0 -10px 34px #0007;border-top:4px solid var(--gold)}
+#map .base{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3) var(--s5);align-items:center}
+#towers{grid-column:1/-1;display:flex;gap:var(--s2)}.tower{flex:1;min-width:0;min-height:60px;border:1.5px solid var(--line2);border-top:7px solid var(--c);border-radius:var(--r-sm);background:var(--soft);display:grid;align-content:center;line-height:1.35;padding:var(--s1)}.tower b{font:700 var(--fs-lg)/1.3 var(--f-head)}.tower span{font-size:var(--fs-xs);color:var(--sub);white-space:nowrap}.tower[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.tower[aria-pressed=true] span{color:#fff}
+#tName{margin:0;font-size:var(--fs-h2)}#tInfo{margin:0}#climb{min-height:56px;font-size:var(--fs-lg)}
+/* 戦い */
+#battle .top{align-items:flex-start}.poro,.foe{background:#0d1a33d9;border-radius:var(--r);padding:var(--s2) var(--s4);line-height:1.4}.foe{margin-left:auto;min-width:min(38vw,300px)}#hp{font-size:var(--fs-h2);line-height:1.15;letter-spacing:.06em}#hp i{font-style:normal;color:#54627f}#hp i.on{color:#ff7a80}#combo{color:#ffd27a;font-weight:700;margin-left:var(--s2)}#hFloor{font-size:var(--fs-xs)}
+#eBar{height:12px;background:#33415f;border-radius:var(--r-pill);overflow:hidden;margin:var(--s1) 0}#eBar i{display:block;height:100%;background:#ffb14a;transform-origin:left;transition:transform .45s var(--ease)}#eNum{font-size:var(--fs-xs)}.foe>div:first-child{display:flex;justify-content:space-between;gap:var(--s3);align-items:baseline}
+#panel{max-height:62vh;overflow:auto;border-top-color:var(--c);min-height:218px;display:flex;flex-direction:column;justify-content:safe center}
+.msg{font:700 var(--fs-h2)/1.4 var(--f-head);text-align:center}.warn{background:var(--ng-bg);color:var(--ng);border:1.5px solid;border-radius:var(--r-sm);padding:var(--s2) var(--s3);font-weight:700;text-align:center}
+.skills,.crystals{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}.skills.four{grid-template-columns:repeat(4,1fr)}.crystals{grid-template-columns:repeat(5,1fr)}
+.skill{min-height:104px;border:0;border-radius:var(--r-sm);padding:var(--s3) var(--s2);color:#fff;background:var(--c,#1f6796);display:grid;align-content:center;gap:2px;line-height:1.4;box-shadow:0 4px 0 #0004}.skill:hover:not(:disabled){filter:brightness(1.1)}.skill b{font:700 var(--fs-h2)/1.3 var(--f-head)}.skill strong{font-size:var(--fs-sm)}.skill:disabled{background:#d9d2c2;color:#4d4a40;box-shadow:none}
+.k1{background:#2c6690}.k2{background:#a8283a}.k3{background:#14664f}.bell{background:#fff3d2;color:#4a3200;box-shadow:inset 0 0 0 3px var(--gold),0 4px 0 #0003}.crystals .skill{min-height:84px}
+.qhead{display:flex;gap:var(--s2) var(--s3);align-items:center;flex-wrap:wrap;margin-bottom:var(--s2);min-height:44px}.tag{background:var(--c,var(--ink));color:#fff;border-radius:3px;padding:2px var(--s2);font-size:var(--fs-xs);line-height:1.6}.ty{font-weight:700;font-size:var(--fs-sm)}
+.crit{flex:1;min-width:90px;max-width:260px;height:20px;border-radius:var(--r-pill);background:#e3dac6;position:relative;overflow:hidden;margin-left:auto}.crit i{position:absolute;inset:0;background:var(--gold);transform-origin:left;animation:run var(--t) linear forwards}.crit em{position:absolute;inset:0;font:700 14px/20px var(--f-body);text-align:center;color:#3a2800}.crit.off em{color:#5a5648;font-weight:400}.crit.stop i{animation-play-state:paused}@keyframes run{to{transform:scaleX(0)}}
+.qtext{font-size:24px;font-weight:700;line-height:1.6;margin:0 0 var(--s4)}.qtext.long{font-size:20px}.mark{font-style:normal;border-bottom:4px solid var(--gold)}.blank{display:inline-block;width:4.2em;height:1.25em;border:2px solid var(--ink);border-radius:3px;vertical-align:-.25em;background:#fff;margin:0 .15em}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}.opt{display:flex;gap:var(--s3);align-items:center;text-align:left;min-height:56px;border:1.5px solid var(--line2);border-radius:var(--r-sm);background:#fff;padding:var(--s2) var(--s3);font-size:var(--fs-lg);line-height:1.45;color:var(--ink)}.opt:hover:not(:disabled){background:#fff8e4;border-color:#8a7a55}.opt i{flex:none;width:30px;height:30px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:var(--fs-sm);background:#ece4d2;border-radius:50%}
+.chk i{border-radius:var(--r-check);border:2px solid #6d6652;background:#fff}.chk[aria-pressed=true]{border-color:var(--ink);background:#fff3d2;box-shadow:inset 0 0 0 1px var(--ink)}.chk[aria-pressed=true] i::before{content:"✓";font-size:20px}.multi .choices{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:var(--s3)}.multi>.btn,.order>.btn{display:block;margin-left:auto}
+.gone{opacity:.35;text-decoration:line-through}.opt.right{border-color:var(--ok);background:var(--ok-bg);box-shadow:inset 0 0 0 2px var(--ok)}.opt.right i{background:var(--ok);color:#fff;border-color:var(--ok);font-size:0}.opt.right i::before{content:"✓";font-size:18px}.opt.wrong{border-color:var(--ng);background:var(--ng-bg)}.opt.wrong i{background:var(--ng);color:#fff;border-color:var(--ng);font-size:0}.opt.wrong i::before{content:"✕"!important;font-size:18px}
+.line,.bank{display:flex;flex-wrap:wrap;gap:var(--s2);min-height:62px;align-items:center}.line{border:2px dashed var(--line2);border-radius:var(--r-sm);padding:var(--s2);background:#fffdf7;margin-bottom:var(--s3)}.line em{font-style:normal;color:var(--sub)}.bank{margin-bottom:var(--s2)}.chip{min-height:48px;min-width:48px;padding:var(--s1) var(--s3);font-size:var(--fs-lg);font-weight:700;background:#fff;border:1.5px solid #8a7a55;border-radius:4px;box-shadow:0 3px 0 #cdbf9d}.chip:hover:not(:disabled){background:#fff3d2}.chip:disabled{opacity:.25;box-shadow:none}
+.numpad{display:grid;grid-template-columns:1fr minmax(0,420px);gap:var(--s3) var(--s5);align-items:center}.out{font-size:var(--fs-h1);font-weight:700;border-bottom:4px solid var(--ink);text-align:center;line-height:1.5}.out em{color:#7a725f;font-style:normal}.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s2);grid-row:span 2}.key{min-height:50px;font-size:var(--fs-h2);font-weight:700;background:#fff;border:1.5px solid var(--line2);border-radius:var(--r-sm)}.key:hover{background:#fff3d2}
+.res{margin-top:var(--s3);border-radius:var(--r-sm);padding:var(--s3) var(--s4);display:grid;grid-template-columns:1fr auto;column-gap:var(--s4);align-items:center}.res.ok{background:var(--ok-bg);border-left:7px solid var(--ok)}.res.ng{background:var(--ng-bg);border-left:7px solid var(--ng)}.res>*{grid-column:1;margin:0}.res .btn{grid-column:2;grid-row:1/span 3;min-width:120px;min-height:56px}.rt{display:flex;gap:var(--s2) var(--s3);align-items:baseline;flex-wrap:wrap}.rt b{font:700 var(--fs-h2)/1.4 var(--f-head)}.ok .rt b{color:var(--ok)}.ng .rt b{color:var(--ng)}.rt span{font-weight:700}
+.answered{justify-content:flex-start!important}.answered .crit,.answered #hint{display:none}
+.talk{font-size:var(--fs-lg)}.talk b{font:700 var(--fs-h2) var(--f-head)}.talk p{font-size:20px;margin-top:var(--s1)}.foot{display:flex;gap:var(--s3);justify-content:flex-end;flex-wrap:wrap;margin-top:var(--s3)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}.gift{display:flex;gap:var(--s3);align-items:center;text-align:left;padding:var(--s3);background:#fff;border:1.5px solid var(--line2);border-radius:var(--r-sm);line-height:1.55;min-height:104px}.gift:hover{background:#fff3d2;border-color:#8a7a55}.gift img{width:72px;height:72px;object-fit:contain;flex:none}.gift b{display:block;font:700 var(--fs-lg)/1.5 var(--f-head)}
+.lead{font:700 var(--fs-h1)/1.35 var(--f-head);margin-bottom:var(--s3)}.result dl{display:flex;gap:var(--s5);margin:0 0 var(--s3);flex-wrap:wrap}.result dt{font-size:var(--fs-xs);color:var(--sub);line-height:1.4}.result dd{margin:0;font-size:36px;font-weight:700;line-height:1.2}.result dd small{font-size:var(--fs)}summary{min-height:44px;display:list-item;padding:var(--s2) 0;font-weight:700;cursor:pointer}
+.recs{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}.recs li{background:#fffdf7;border:1px solid var(--line);border-left:6px solid var(--c);padding:var(--s3)}.recs p{margin:var(--s1) 0 0}.recs .q{font-weight:700}.recs .e{color:var(--sub)}.fix{color:var(--ok);font-weight:700}
+.gifts{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}.gifts li{display:flex;gap:var(--s3);align-items:center;line-height:1.5}.gifts img{width:52px;height:52px;object-fit:contain}
+dialog{border:0;border-top:4px solid var(--gold);border-radius:var(--r);padding:var(--s5);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink);box-shadow:0 24px 70px #000a}dialog.wide{width:min(720px,calc(100vw - 24px))}dialog::backdrop{background:#0b1430b8}#dlgX{position:sticky;top:0;float:right;z-index:2}.btn.big{display:flex;align-items:center;gap:var(--s4);min-height:64px;text-align:left}.btn.big b{font:700 var(--fs-h2) var(--f-head)}.btn.big span{font-weight:400}
+#pc{display:block;width:min(100%,46vh);margin:0 auto var(--s3);box-shadow:0 6px 24px #0004}.fld{display:grid;gap:var(--s1);margin-bottom:var(--s3)}.fld input{font:inherit;min-height:48px;border:1.5px solid #6d6652;border-radius:var(--r-sm);padding:0 var(--s3);background:#fff}
+#toast{position:fixed;left:50%;top:22%;translate:-50%;background:#0d1a33f0;color:#fff;font:700 var(--fs-lg)/1.5 var(--f-head);padding:var(--s3) var(--s5);border-radius:var(--r);opacity:0;transition:opacity .2s;pointer-events:none;z-index:5;max-width:92vw;text-align:center}#toast.on{opacity:1}
+.float{position:fixed;translate:-50% -50%;font:700 34px/1 var(--f-head);color:#fff;-webkit-text-stroke:7px #14233f;paint-order:stroke fill;pointer-events:none;z-index:4;animation:fl 1.25s var(--ease) forwards;white-space:nowrap}.float.hl{color:#9ff0c0}@keyframes fl{0%{opacity:0;transform:translateY(20px) scale(.6)}20%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}
+@media(max-width:700px){.choices{grid-template-columns:1fr;gap:var(--s2)}.opt{min-height:52px}.qtext{font-size:20px;margin-bottom:var(--s3)}.qtext.long{font-size:18px}#map .base{grid-template-columns:1fr}#climb{width:100%}#towers{gap:var(--s1);flex-wrap:wrap}.tower{flex:1 0 30%;min-height:52px}.base{padding:var(--s3)}.skills,.skills.four{grid-template-columns:1fr;gap:var(--s2)}.skills .skill{min-height:54px;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--s3);text-align:left;padding:var(--s2) var(--s3)}.skills .skill b{font-size:var(--fs-lg)}.crystals{grid-template-columns:repeat(3,1fr);gap:var(--s2)}.crystals .skill{min-height:62px}.pick{grid-template-columns:1fr;gap:var(--s2)}.gift{min-height:80px;padding:var(--s2)}.gift img{width:56px;height:56px}.numpad{grid-template-columns:1fr;gap:var(--s3)}.numpad .btn{width:100%}.res{grid-template-columns:1fr;row-gap:var(--s2)}.res .btn{grid-column:1;grid-row:auto}.multi .choices{grid-template-columns:1fr 1fr}.top{padding:var(--s2)}.poro,.foe{padding:var(--s2) var(--s3)}#hp{font-size:var(--fs-lg)}.lead{font-size:24px}.top .btn{padding-inline:var(--s3)}#panel{max-height:68vh}}
+@media(max-height:680px) and (min-width:701px){.base{padding-top:var(--s3);padding-bottom:var(--s3)}.qtext{font-size:21px;margin-bottom:var(--s3)}.opt{min-height:50px}.skill{min-height:88px}#panel{min-height:180px;max-height:66vh}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.crit i{animation-duration:var(--t)!important}}
+.top .btn,.pill,#eName,#eNum,#hFloor,#toast{white-space:nowrap}.top .row{flex-wrap:nowrap;gap:var(--s2)}
+@media(max-width:700px){.pill{padding:var(--s2) var(--s3);font-size:var(--fs-xs)}.pill b{font-size:var(--fs-lg)}#battle .top{gap:var(--s2);flex-wrap:wrap}.foe{order:3;flex-basis:100%;padding-block:var(--s1)}#battle .menuBtn{margin-left:auto}.poro{padding-block:var(--s1)}#toast{font-size:var(--fs);top:30%}.qhead{gap:var(--s2)}.crit{min-width:70px}#hint{margin-left:auto}}
+.opt small{margin-left:auto;font-size:var(--fs-xs);font-weight:700;color:var(--ng);white-space:nowrap}.opt.forgot{border-style:dashed;background:#fff;box-shadow:none}.opt.forgot i{background:#fff!important;color:var(--ok)!important}
+@media(max-width:700px){.float{font-size:26px}}@media(max-width:400px){.pre{display:none}.top .btn{padding-inline:var(--s2)}}
+@media(max-width:400px){.top{gap:var(--s1)}#map .top .row{gap:var(--s1)}.top .btn{font-size:var(--fs-sm);letter-spacing:0}.pill{padding-inline:var(--s2);letter-spacing:0}}
+</style></head><body>
+<canvas id="cv" aria-hidden="true"></canvas><div id="flat"><img id="fP" alt="" hidden><img id="fE" alt="" hidden></div>
+<div id="load">絵本をひらいています……</div>
+<main>
+<section id="title" class="scr" hidden><img id="titleBg" alt=""><h1 style="margin:0"><img id="logo" alt="トナカイと5つの塔"></h1><div class="tcta"><button class="btn main" id="start">絵本をひらく</button><p id="titleNote"></p></div></section>
+<section id="story" class="scr" hidden><div class="sheet"><img id="storyImg" alt=""><div id="storyText"></div><div class="row"><button class="btn" id="storySkip">物語をとばす</button><button class="btn main" id="storyNext"></button></div></div></section>
+<section id="map" class="scr" hidden><div class="top" data-top><div class="pill" id="lights"></div><div class="row"><button class="btn" id="noteBtn"><span></span></button><button class="btn menuBtn">メニュー</button></div></div><div class="base sheet" data-panel><div id="towers" role="group" aria-label="塔を選ぶ"></div><div><h2 id="tName"></h2><p id="tInfo"></p></div><button class="btn main" id="climb"></button></div></section>
+<section id="battle" class="scr" hidden><div class="top" data-top><div class="poro"><div id="hFloor"></div><span id="hp" role="img"></span><span id="combo"></span></div><div class="foe"><div><b id="eName"></b><span id="eNum" class="num"></span></div><div id="eBar"><i></i></div></div><button class="btn menuBtn">メニュー</button></div><div class="base sheet" id="panel" data-panel></div></section>
+</main>
+<dialog id="dlg" class="sheet"><button class="btn mini" id="dlgX">とじる</button><div id="dlgBody"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="img/assets.js"></script><script src="world.js"></script>
+<script>const QB=(()=>{// 問題データ。g=学年 d=むずかしさ1〜3 t=形式(c:選ぶ o:並べる s:すべて選ぶ n:数を入れる)
+// c: a[0]が正解。 o: aが正しい順、xはまぎれこんだ札。 s: yが正解、nがちがうもの。
+const QB={koku:[],math:[],sci:[],soc:[],eng:[]};
+let _s='koku',_u='';
+const U=(s,u)=>{_s=s;_u=u};
+const push=(o)=>{o.s=_s;o.u=_u;o.id=_s+QB[_s].length;QB[_s].push(o)};
+const C=(g,d,q,a,e)=>push({t:'c',g,d,q,a,e});
+const O=(g,d,q,a,e,x=[],j='')=>push({t:'o',g,d,q,a,x,e,j});
+const S=(g,d,q,y,n,e)=>push({t:'s',g,d,q,y,n,e});
+const G=(g,d,f)=>push({t:'g',g,d,f});
+
+/* ================= 国語 ================= */
+U('koku','漢字の読み');
+C(1,1,'山の【頂上】に立つ。',['ちょうじょう','ていじょう','ちょうじょ','ちょうかみ'],'「頂」の音読みは「チョウ」。訓読みは「いただき」。');
+C(1,1,'【素直】な気持ちを伝える。',['すなお','そちょく','すちょく','もとなお'],'「素直」は「すなお」と読む。「素」を「ス」と読む言葉には「素顔」「素足」もある。');
+C(1,2,'【詳しい】地図を見る。',['くわしい','くやしい','したしい','ひとしい'],'「詳」は「ショウ」「くわ(しい)」。「詳細」の「詳」だよ。');
+C(2,1,'状況を正しく【把握】する。',['はあく','はにぎ','しょうあく','はおく'],'「把」も「握」も「にぎる」の意味。しっかりつかむことから、よく理解すること。');
+C(2,2,'計画の【促進】をはかる。',['そくしん','そくせん','すいしん','ぞうしん'],'「促」は「うなが(す)」。「推進（すいしん）」と読みちがえやすい。');
+C(2,3,'失敗を【戒める】。',['いましめる','とがめる','なぐさめる','あらためる'],'「戒」は「カイ」「いまし(める)」。「警戒」の「戒」だよ。');
+C(3,1,'【曖昧】な返事をする。',['あいまい','めいまい','あいみ','おんまい'],'「曖昧」は、はっきりしないこと。反対は「明確」。');
+C(3,2,'ご用件を【承る】。',['うけたまわる','たてまつる','つつしむ','うけおう'],'「承る」は「聞く・引き受ける」の謙譲語。');
+C(3,2,'交渉が【破綻】する。',['はたん','はじょう','はてい','はだん'],'「綻」は「ほころ(びる)」とも読む。「破談」とまちがえやすい。');
+U('koku','漢字の書き');
+C(1,1,'自然【かんきょう】を守る。',['環境','還境','環鏡','観境'],'「環」はおうへん、「境」はつちへん。鏡（かがみ）は、かねへん。');
+C(1,2,'早起きの【しゅうかん】をつける。',['習慣','週間','週刊','習完'],'くり返して身についたことは「習慣」。「慣」は「な(れる)」。');
+C(2,2,'問題にすばやく【たいしょ】する。',['対処','対所','対初','待処'],'「対処」は、できごとに合わせて取りあつかうこと。');
+C(2,2,'中学生を【たいしょう】にした本。',['対象','対照','対称','大賞'],'相手や目標は「対象」、比べるのは「対照」、つり合うのは「対称」。');
+C(3,2,'世界【いさん】に登録される。',['遺産','遣産','遺算','偉産'],'「遺」は「のこす」。「遣（つかわす）」と形が似ているので注意。');
+C(3,3,'【ちゅうしょう】的で分かりにくい説明。',['抽象','抽像','中傷','注象'],'「抽象」は共通する性質を抜き出すこと。「抽」は「ぬき出す」の意味。');
+U('koku','ことわざ・四字熟語');
+O(1,1,'「その道の名人でも、失敗することがある」という意味のことわざを作ろう。',['猿も','木から','落ちる'],'「弘法にも筆の誤り」「かっぱの川流れ」も、似た意味のことわざ。',['池に']);
+O(1,2,'「一つのことをして、二つの得をする」という意味の四字熟語を作ろう。',['一','石','二','鳥'],'一つの石で二羽の鳥を落とすことから。似た言葉は「一挙両得」。',['三','長']);
+C(1,3,'「矛盾」という言葉の意味は？',['つじつまが合わないこと','力がつり合っていること','必要のない付け足し','昔のことをよく知っていること'],'「何でも突き通す矛」と「何も通さない盾」を同時に売った商人の話から生まれた。');
+O(2,3,'「ためしては失敗し、よい方法を見つけていく」という意味の四字熟語を作ろう。',['試','行','錯','誤'],'「試行」はためしにやること、「錯誤」はまちがい。',['思','考']);
+C(3,1,'「一期一会」の意味は？',['一生に一度の出会いを大切にすること','一年に一度だけ集まること','初めて会った人を疑うこと','一度会えば友だちになること'],'茶道の心得から生まれた言葉。');
+C(3,2,'「臨機応変」に近い行動は？',['雨が降ったので、すぐ室内の遊びに変えた','決めた計画を最後まで変えなかった','同じ練習を毎日くり返した','友だちの意見にいつも賛成した'],'その場の変化に合わせて、うまく対応すること。');
+U('koku','言葉の意味');
+C(1,1,'「原因」の対義語は？',['結果','理由','原理','成功'],'「原因」があって「結果」が生まれる。「理由」は似た意味の言葉。');
+C(1,2,'「収入」の対義語は？',['支出','輸出','入金','貯金'],'お金が入るのが「収入」、出ていくのが「支出」。「輸出」の対義語は「輸入」。');
+C(1,2,'「雪」の部首は？',['あめかんむり','うかんむり','くさかんむり','わかんむり'],'「雲」「電」「雷」も、天気に関係する「あめかんむり」の漢字。');
+C(3,1,'「抽象」の対義語は？',['具体','全体','想像','客観'],'「抽象的」⇔「具体的」。「客観」の対義語は「主観」。');
+U('koku','文法');
+C(1,2,'「雪が静かに降る。」を文節に正しく区切ったものは？',['雪が／静かに／降る。','雪／が／静かに／降る。','雪が静かに／降る。','雪が／静か／に／降る。'],'「ネ」を入れて自然に切れるところが文節の切れ目。「雪がネ、静かにネ、降るネ」。');
+C(1,1,'「白い雪が 静かに 積もる。」の述語は？',['積もる','白い','雪が','静かに'],'「どうする・どんなだ・何だ」にあたるのが述語。主語は「雪が」。');
+C(1,2,'「とても 大きな ツリーを 見た。」で、「とても」がくわしくしている言葉は？',['大きな','ツリーを','見た','文全体'],'「とても大きな」とつなげて、意味が通る言葉をさがそう。');
+C(1,3,'「夜の町は静かだ。」の「静かだ」の品詞は？',['形容動詞','形容詞','動詞','名詞'],'言い切りが「〜だ」で、「静かな」と言えるのが形容動詞。形容詞は「〜い」で終わる。');
+S(1,3,'名詞をすべて選ぼう。',['雪','速さ'],['速い','降る'],'「速さ」は形容詞「速い」からできた名詞。「が」を付けて主語にできる。');
+O(1,2,'意味の通る文になるように並べよう。',['昨夜から','降り続いた','雪が','やんだ。'],'「昨夜から」→「降り続いた」→「雪が」と、前の言葉が後ろをくわしくしている。');
+C(2,2,'「書く」の活用の種類は？',['五段活用','上一段活用','下一段活用','カ行変格活用'],'「ない」を付けると「書か(ア段)ない」。ア段になるのは五段活用。');
+C(2,2,'「起きる」の活用の種類は？',['上一段活用','五段活用','下一段活用','サ行変格活用'],'「起き(イ段)ない」。イ段になるのは上一段活用。');
+S(2,3,'五段活用の動詞をすべて選ぼう。',['読む','走る'],['見る','来る'],'「読ま」「走ら」とア段で「ない」に続く。「見る」は上一段、「来る」はカ変。');
+S(3,3,'「れる・られる」が受け身の意味の文をすべて選ぼう。',['先生にほめられる。','急な雨に降られる。'],['朝早く起きられる。','お客様が来られる。'],'「〜に〜される」が受け身。「起きられる」は可能、「来られる」はここでは尊敬。');
+U('koku','敬語');
+C(2,2,'先生の動作を表す、「言う」の尊敬語は？',['おっしゃる','申す','申し上げる','うかがう'],'相手の動作を高めるのが尊敬語。「申す・申し上げる」は自分の側を低める謙譲語。');
+C(2,2,'「明日、先生のお宅に【行く】。」を謙譲語にすると？',['うかがう','いらっしゃる','おいでになる','行かれる'],'自分の動作を低めて、相手を立てるのが謙譲語。ほかの三つは尊敬語。');
+C(3,2,'「召し上がる」は、だれの動作に使う言葉？',['目上の人やお客様','自分','自分の家族','動物'],'「食べる・飲む」の尊敬語。自分が食べるときの謙譲語は「いただく」。');
+U('koku','表現・詩歌');
+S(1,2,'「〜のようだ」「〜みたいだ」を使う比喩（直喩）をすべて選ぼう。',['雪のように白い花','りんごみたいなほお'],['風がささやく','時は金なり'],'「風がささやく」は擬人法、「時は金なり」は隠喩（暗喩）。');
+C(3,2,'「荒海や 佐渡に横たふ 天の河」（松尾芭蕉）の季節は？',['秋','春','夏','冬'],'「天の河」は秋の季語。昔の暦では、七夕も秋の行事だった。');
+U('koku','古典');
+C(1,2,'「竹取の翁といふ者ありけり。」の「いふ」を現代仮名遣いにすると？',['いう','いふう','ゆふ','いうう'],'語の頭でない「は・ひ・ふ・へ・ほ」は「わ・い・う・え・お」と読む。');
+C(2,3,'「けふ」を現代仮名遣いにすると？',['きょう','けう','けい','きゅう'],'「けふ」→「けう」→「きょう」。「エウ」の音は「ヨー」と読む。');
+C(2,1,'『枕草子』で「春は」に続く言葉は？',['あけぼの','夜','夕暮れ','つとめて'],'春はあけぼの、夏は夜、秋は夕暮れ、冬はつとめて。作者は清少納言。');
+C(2,2,'「冬はつとめて。」の「つとめて」の意味は？',['早朝','一生けんめいに','真夜中','夕方'],'清少納言は、雪の降った冬の早朝が特にすばらしいと書いた。');
+O(2,2,'『平家物語』の始まりを並べよう。',['祇園精舎の','鐘の声、','諸行無常の','響きあり。'],'「この世のすべては変わり続ける」という考え（無常）を表している。');
+C(2,2,'『徒然草』の作者は？',['兼好法師','清少納言','紫式部','鴨長明'],'「つれづれなるままに…」で始まる鎌倉時代の随筆。鴨長明は『方丈記』の作者。');
+O(3,2,'『おくのほそ道』の始まりを並べよう。',['月日は','百代の過客にして、','行きかふ年も','また旅人なり。'],'松尾芭蕉の作品。月日や年を、永遠に旅を続ける旅人にたとえている。');
+C(3,3,'古文の「係り結び」で、「ぞ・なむ・こそ」が表すはたらきは？',['強調','疑問','打ち消し','命令'],'「ぞ・なむ・こそ」は、その前の言葉を強める。「や・か」は疑問や反語を表す。');
+C(3,2,'現在に残る、日本でいちばん古い歌集は？',['万葉集','古今和歌集','新古今和歌集','百人一首'],'奈良時代にまとめられ、天皇から農民まで、いろいろな人の歌がある。');
+
+/* ================= 理科 ================= */
+U('sci','植物・動物のなかま');
+C(1,1,'めしべの先の部分を何という？',['柱頭','子房','胚珠','やく'],'柱頭に花粉がつくことが「受粉」。やくは、おしべの先の花粉が入った袋。');
+S(1,2,'裸子植物をすべて選ぼう。',['モミ','イチョウ','マツ'],['サクラ','アブラナ'],'胚珠がむき出しなのが裸子植物。クリスマスツリーのモミもなかまだよ。');
+C(1,2,'トナカイ、ペンギン、サケ。子のうまれ方が胎生なのは？',['トナカイ','ペンギン','サケ','すべて'],'ホニュウ類の多くは胎生（カモノハシのような例外もある）。鳥類のペンギンと魚類のサケは卵生。');
+S(1,3,'せきつい動物をすべて選ぼう。',['カエル','ヘビ','ペンギン'],['イカ','クモ'],'背骨があるのがせきつい動物。イカは軟体動物、クモは節足動物。');
+U('sci','身のまわりの物質');
+C(1,2,'質量158g、体積20cm³の金属。密度は何g/cm³？',['7.9 g/cm³','3.16 g/cm³','0.13 g/cm³','138 g/cm³'],'密度＝質量÷体積＝158÷20＝7.9。鉄と同じくらいの密度。');
+C(1,2,'石灰水を白くにごらせる気体は？',['二酸化炭素','酸素','水素','窒素'],'二酸化炭素は、水に少しとけて酸性を示す。');
+S(1,2,'有機物をすべて選ぼう。',['砂糖','ろうそくのロウ','木'],['食塩','鉄'],'炭素をふくみ、燃えると二酸化炭素を出すのが有機物。');
+C(1,1,'水が氷になると、体積と質量はどうなる？',['体積は大きくなり、質量は変わらない','体積も質量も大きくなる','体積は小さくなり、質量は変わらない','体積は変わらず、質量が大きくなる'],'状態が変わっても質量は変わらない。水は例外的に、固体のほうが体積が大きい。だから氷は水に浮く。');
+U('sci','光・音・力');
+C(1,1,'光が鏡で反射するとき、入射角と反射角の関係は？',['等しい','入射角のほうが大きい','反射角のほうが大きい','足すと90°になる'],'これを「反射の法則」という。');
+C(1,2,'同じ弦をはじく。音を高くするには？',['弦を短くする','弦を強くはじく','弦をゆるめる','弦を太くする'],'短く・細く・強く張るほど振動数が多くなり、高い音になる。強くはじくと、大きい音になる。');
+C(1,3,'凸レンズで、スクリーンにうつる像（実像）の向きは？',['上下左右が逆','上下だけが逆','左右だけが逆','物体と同じ'],'光がレンズを通って集まるとき、上下も左右も入れかわる。');
+C(1,2,'空に光が見えて、3秒後に音が聞こえた。音の速さを340m/sとすると、きょりは約何m？',['1020m','113m','343m','680m'],'きょり＝速さ×時間＝340×3＝1020m。光はほぼ一瞬で届く。');
+U('sci','大地の変化');
+S(1,3,'深成岩をすべて選ぼう。',['花こう岩','斑れい岩'],['安山岩','玄武岩'],'地下深くでゆっくり冷えると、大きな結晶の「等粒状組織」になる。安山岩と玄武岩は火山岩。');
+C(1,2,'地震のゆれのうち、はじめの小さなゆれを伝える波は？',['P波','S波','音波','表面波'],'P波は速く伝わり、初期微動を起こす。S波は遅れて届き、主要動を起こす。');
+U('sci','化学変化');
+C(2,1,'水の化学式は？',['H₂O','CO₂','HO₂','H₂O₂'],'水素原子2個と酸素原子1個が結びついている。');
+O(2,3,'水素が燃えて水ができる化学反応式を作ろう。',['2H₂','＋','O₂','→','2H₂O'],'矢印の左右で、原子の種類と数が等しくなる。Hが4個、Oが2個。',['H₂O']);
+C(2,2,'鉄と硫黄を混ぜて加熱してできる物質は？',['硫化鉄','酸化鉄','塩化鉄','硫酸'],'Fe＋S→FeS。できた硫化鉄は、磁石につかない。');
+C(2,2,'酸化銅を炭素と混ぜて加熱した。酸化銅に起きた変化は？',['還元','酸化','中和','蒸発'],'酸化物から酸素がうばわれるのが還元。このとき炭素は酸化されて二酸化炭素になる。');
+C(2,3,'銅4gを完全に酸化すると、酸化銅5gができた。銅12gでは、結びつく酸素は何g？',['3g','1g','4g','15g'],'銅：酸素＝4：1。12gの銅には3gの酸素が結びつき、酸化銅は15g。');
+U('sci','生物の体');
+C(2,1,'だ液にふくまれ、デンプンを分解する消化酵素は？',['アミラーゼ','ペプシン','リパーゼ','トリプシン'],'アミラーゼはデンプンを麦芽糖などに変える。ペプシンはタンパク質を分解する。');
+S(2,2,'植物の細胞だけにあるものをすべて選ぼう。',['葉緑体','細胞壁'],['核','細胞膜'],'核と細胞膜は、動物の細胞にもある。発達した液胞も植物の細胞に見られる。');
+C(2,2,'酸素を多くふくむ血液が流れる血管は？',['肺静脈','肺動脈','大静脈','すべての静脈'],'肺静脈は、肺で酸素を受け取った血液が心臓にもどる道。名前は静脈でも動脈血が流れる。');
+U('sci','天気');
+C(2,2,'冬、日本海側に雪を降らせる風は、どこからふく？',['北西の大陸','南東の太平洋','南西の海','北東の海'],'シベリア気団からの冷たい風が日本海で水蒸気をふくみ、山にぶつかって雪を降らせる。');
+C(2,2,'冬によく見られる気圧配置は？',['西高東低','東高西低','南高北低','移動性高気圧'],'西の大陸に高気圧、東の海に低気圧。等圧線が縦に並ぶ。');
+C(2,3,'空気が露点より冷えると起こることは？',['水蒸気が水滴になる','飽和水蒸気量がふえる','湿度が0％になる','水滴が水蒸気になる'],'冷えると、空気がふくめる水蒸気の量が減る。窓がくもるのも同じしくみ。');
+C(2,3,'600Nの人が、面積0.2m²のスキー板で雪の上に立つ。雪面が受ける圧力は？',['3000Pa','120Pa','600Pa','1200Pa'],'圧力＝力÷面積＝600÷0.2＝3000Pa。面積が大きいほど圧力は小さく、しずみにくい。');
+U('sci','電流');
+C(2,2,'6Vの電圧をかけると2Aの電流が流れた。抵抗は？',['3Ω','12Ω','8Ω','4Ω'],'オームの法則：抵抗＝電圧÷電流＝6÷2＝3Ω。');
+C(2,1,'ツリーの電球を1個外しても、ほかは光り続けた。つなぎ方は？',['並列つなぎ','直列つなぎ','つながっていない','どちらでも同じ'],'並列なら、1つが切れてもほかに電流の道が残る。直列なら全部消える。');
+C(2,2,'100Vで5Aの電流が流れる電気ストーブの電力は？',['500W','20W','105W','50W'],'電力＝電圧×電流＝100×5＝500W。');
+U('sci','イオン・電池');
+S(3,2,'水にとかすと電流が流れる物質（電解質）をすべて選ぼう。',['食塩','塩化銅'],['砂糖','エタノール'],'電解質は、水にとけるとイオンに分かれる（電離）。');
+C(3,1,'原子が電子を失うと何になる？',['陽イオン','陰イオン','中性子','分子'],'電子は−の電気をもつ。失うと、全体が＋になる。');
+C(3,2,'BTB溶液を入れると黄色になる水溶液は？',['うすい塩酸','石灰水','食塩水','水酸化ナトリウム水溶液'],'黄色は酸性、緑色は中性、青色はアルカリ性。');
+O(3,3,'中和で水ができるときの式を作ろう。',['H⁺','＋','OH⁻','→','H₂O'],'酸の水素イオンと、アルカリの水酸化物イオンが結びつく。',['O₂']);
+C(3,3,'ダニエル電池（亜鉛と銅）で、−極になる金属は？',['亜鉛','銅','どちらも−極','決まっていない'],'亜鉛のほうが陽イオンになりやすい。電子を残してとけ出すので−極になる。');
+U('sci','遺伝・細胞');
+C(3,2,'丸い種子の純系(AA)と、しわの純系(aa)をかけ合わせた。子の形は？（丸が顕性）',['すべて丸','すべてしわ','丸：しわ＝3：1','丸：しわ＝1：1'],'子はすべてAa。顕性の丸だけが現れる。3：1になるのは、その次の孫の代。');
+C(3,1,'生殖細胞ができるとき、染色体の数が半分になる分裂は？',['減数分裂','体細胞分裂','受精','発生'],'受精で合わさると、親と同じ数にもどる。');
+U('sci','運動・エネルギー');
+C(3,2,'斜面の上のそりがすべり下りる。増えるエネルギーは？（摩擦は考えない）',['運動エネルギー','位置エネルギー','力学的エネルギー','どれも増えない'],'位置エネルギーが運動エネルギーに変わる。合計の力学的エネルギーは変わらない。');
+C(3,3,'20Nのプレゼントを、真上に3m持ち上げた。仕事は？',['60J','23J','6.7J','17J'],'仕事＝力×力の向きに動いたきょり＝20×3＝60J。');
+C(3,1,'バスが急に止まると、体が前にかたむく。この性質を何という？',['慣性','重力','弾性','作用'],'運動していた体が、そのまま運動を続けようとするため。');
+U('sci','宇宙');
+C(3,2,'北半球で、冬に昼が短くなる理由は？',['地軸がかたむいたまま公転しているから','太陽から遠くなるから','自転が速くなるから','雲が多くなるから'],'地軸は公転面に垂直な方向から約23.4°かたむいている。冬は太陽の高さが低く、昼も短い。');
+C(3,2,'日の入りのころ、西の空に見える金星は？',['よいの明星','明けの明星','北極星','満月'],'金星は地球の内側を回るので、夕方の西の空か、明け方の東の空に見える。真夜中には見えない。');
+C(3,1,'冬の星座オリオン座が、東から西へ動いて見える理由は？',['地球が自転しているから','星が地球を回っているから','太陽が動いているから','月の引力のため'],'地球が西から東へ自転するので、星は東から西へ動いて見える（日周運動）。');
+
+/* ================= 社会 ================= */
+U('soc','世界のすがた');
+C(1,1,'世界でいちばん大きい海洋は？',['太平洋','大西洋','インド洋','北極海'],'三大洋は、大きい順に太平洋・大西洋・インド洋。');
+C(1,2,'12月のクリスマスが夏になる国は？',['オーストラリア','カナダ','イギリス','ノルウェー'],'南半球は、北半球と季節が逆になる。');
+C(1,2,'経度が何度ちがうと、1時間の時差が生まれる？',['15度','10度','24度','30度'],'地球は24時間で360度回る。360÷24＝15度。');
+C(1,3,'日本が12月25日 午前0時のとき、ロンドン（経度0度）は？',['12月24日 午後3時','12月25日 午前9時','12月24日 午前9時','12月25日 午後3時'],'日本は東経135度。135÷15＝9時間、ロンドンのほうが遅い。');
+C(1,1,'日本の標準時を決める経線が通る都市は？',['明石市','東京都','札幌市','那覇市'],'兵庫県明石市を通る東経135度の経線。');
+S(1,3,'EU（ヨーロッパ連合）に入っている国をすべて選ぼう。',['フランス','ドイツ','フィンランド'],['イギリス','スイス'],'イギリスは2020年に離脱した。スイスは加盟していない。');
+C(1,2,'冷帯（亜寒帯）に広がる、モミやマツなどの針葉樹の森を何という？',['タイガ','ツンドラ','サバナ','ステップ'],'ツンドラは寒帯で、短い夏にこけなどが生える土地。');
+U('soc','原始〜古代');
+O(1,2,'古い順に並べよう。',['縄文時代','弥生時代','古墳時代','飛鳥時代'],'土器→稲作の広がり→大きな古墳→聖徳太子の時代、と進む。');
+C(1,1,'縄文時代の終わりごろに大陸から伝わり、弥生時代に各地へ広まったものは？',['稲作','打製石器','仏教','鉄砲'],'弥生時代には、青銅器や鉄器も伝わった。仏教は6世紀、鉄砲は16世紀に伝わった。');
+C(1,2,'239年に魏へ使いを送った、邪馬台国の女王は？',['卑弥呼','推古天皇','持統天皇','紫式部'],'中国の歴史書「魏志」倭人伝に書かれている。');
+C(1,2,'710年に、唐の都 長安を手本につくられた都は？',['平城京','平安京','藤原京','長岡京'],'平城京は奈良。794年に京都の平安京へ移った。');
+O(1,3,'古い順に並べよう。',['十七条の憲法','大化の改新','平城京に都を移す','平安京に都を移す'],'604年→645年に始まる→710年→794年。');
+U('soc','中世');
+C(1,2,'鎌倉幕府を開いた人は？',['源頼朝','平清盛','足利尊氏','北条時宗'],'源頼朝は1192年に征夷大将軍になった。足利尊氏は室町幕府を開いた。');
+C(1,3,'元寇のとき、鎌倉幕府の執権だった人は？',['北条時宗','北条泰時','源頼朝','足利義満'],'文永の役（1274年）と弘安の役（1281年）で元軍と戦った。北条泰時は御成敗式目を定めた。');
+C(2,1,'室町幕府の3代将軍で、金閣を建てたのは？',['足利義満','足利義政','足利尊氏','織田信長'],'義満は勘合貿易も始めた。銀閣は8代将軍の足利義政。');
+U('soc','近世');
+C(2,1,'関ヶ原の戦い（1600年）に勝ち、江戸幕府を開いたのは？',['徳川家康','豊臣秀吉','織田信長','石田三成'],'1603年に征夷大将軍となり、江戸幕府を開いた。');
+O(2,3,'江戸時代の改革を、古い順に並べよう。',['享保の改革','寛政の改革','天保の改革'],'徳川吉宗→松平定信→水野忠邦。「きょう・かん・てん」と覚えよう。');
+C(2,2,'大名を1年おきに江戸と領地に住まわせた制度は？',['参勤交代','楽市・楽座','刀狩','班田収授法'],'3代将軍 徳川家光が制度として定めた。');
+S(2,3,'豊臣秀吉が行ったことをすべて選ぼう。',['太閤検地','刀狩'],['安土城を築く','参勤交代'],'この2つで、武士と農民の区別がはっきりした（兵農分離）。安土城は織田信長。');
+C(2,2,'鎖国の間も、長崎で貿易を許されたヨーロッパの国は？',['オランダ','ポルトガル','スペイン','イギリス'],'キリスト教を広めなかったため。出島で貿易をした。');
+C(2,2,'江戸時代後期に、正確な日本地図をつくった人は？',['伊能忠敬','本居宣長','杉田玄白','間宮林蔵'],'50歳をすぎてから、全国を歩いて測量した。杉田玄白は『解体新書』。');
+U('soc','日本の地域');
+C(2,1,'冬、日本海側で雪が多い主な原因の風は？',['季節風','偏西風だけ','海風','やませ'],'大陸からの北西の季節風が、日本海で水分をふくんで雪を降らせる。');
+C(2,2,'九州南部に広がる、火山灰などが積もった台地は？',['シラス台地','関東ローム','十勝平野','三角州'],'水がしみこみやすく、稲作に向かないので、畑作や畜産がさかん。');
+C(2,2,'北海道の先住民族は？',['アイヌ民族','マオリ','アボリジニ','イヌイット'],'札幌や登別など、アイヌ語がもとになった地名が多い。');
+S(2,2,'東北地方の県をすべて選ぼう。',['青森県','山形県','福島県'],['新潟県','群馬県'],'東北は青森・岩手・宮城・秋田・山形・福島の6県。新潟は中部、群馬は関東。');
+C(2,3,'夜に照明を当てて、菊の開花をおくらせる栽培方法は？',['抑制栽培','促成栽培','二毛作','輪作'],'出荷の時期をずらす工夫。愛知県の電照菊が有名。早めるのは促成栽培。');
+U('soc','近現代');
+C(2,2,'1853年、4せきの軍艦で浦賀に来た人は？',['ペリー','ザビエル','マッカーサー','ハリス'],'アメリカの使節。翌年、日米和親条約が結ばれた。');
+O(3,2,'古い順に並べよう。',['日清戦争','日露戦争','第一次世界大戦','第二次世界大戦'],'1894年→1904年→1914年→1939年に始まった。');
+C(3,1,'1920年に設立された、世界平和のための国際組織は？',['国際連盟','国際連合','EU','ASEAN'],'アメリカ大統領ウィルソンの提案がもと。国際連合は1945年に設立。');
+C(3,2,'1925年の普通選挙法で、選挙権を得た人は？',['満25歳以上のすべての男子','満20歳以上のすべての男女','満25歳以上のすべての男女','税金を多く納める男子だけ'],'納税額の制限がなくなった。女性の選挙権は1945年に認められた。');
+C(3,3,'1951年に日本が48か国と結び、翌年に独立を回復した条約は？',['サンフランシスコ平和条約','ポーツマス条約','下関条約','ベルサイユ条約'],'同じ日に日米安全保障条約も結ばれた。');
+C(3,2,'1973年、日本の高度経済成長が終わるきっかけになったできごとは？',['石油危機','世界恐慌','バブル崩壊','朝鮮戦争'],'中東での戦争をきっかけに石油の値段が大きく上がった（オイル・ショック）。');
+U('soc','憲法と人権');
+S(3,1,'日本国憲法の三大原則をすべて選ぼう。',['国民主権','基本的人権の尊重','平和主義'],['天皇主権','富国強兵'],'1946年11月3日に公布、1947年5月3日に施行された。');
+C(3,2,'「健康で文化的な最低限度の生活を営む権利」は？',['生存権','自由権','参政権','請求権'],'憲法第25条。生存権は社会権の一つ。');
+S(3,3,'国民の三大義務をすべて選ぼう。',['納税','勤労','子どもに普通教育を受けさせる'],['選挙での投票','兵役'],'投票は権利で、義務ではない。');
+U('soc','政治のしくみ');
+C(3,2,'衆議院が解散されると、何が行われる？',['総選挙','国民投票','参議院の解散','知事選挙'],'解散の日から40日以内に総選挙を行う。参議院に解散はない。');
+C(3,2,'国会・内閣・裁判所が、たがいに行きすぎをおさえるしくみは？',['三権分立','三審制','議院内閣制','地方自治'],'権力が一つに集まるのを防ぐ。三審制は、3回まで裁判を受けられるしくみ。');
+C(3,1,'国の法律をつくる機関は？',['国会','内閣','裁判所','都道府県'],'国会は「国権の最高機関」で、「唯一の立法機関」。内閣は行政、裁判所は司法。');
+C(3,3,'法律が憲法に違反していないかを、最終的に決めるところは？',['最高裁判所','国会','内閣','検察庁'],'このはたらきから「憲法の番人」とよばれる。');
+
+/* ================= 英語 ================= */
+U('eng','単語');
+C(1,1,'「冬」を英語で言うと？',['winter','summer','spring','autumn'],'spring（春）→summer（夏）→autumn/fall（秋）→winter（冬）。');
+C(1,1,'"December" は何月？',['12月','10月','11月','2月'],'October（10月）、November（11月）、December（12月）。');
+C(1,2,'「水曜日」の正しいつづりは？',['Wednesday','Wensday','Wednsday','Wedensday'],'発音しない d に注意。「Wed-nes-day」と分けて覚えよう。');
+C(2,1,'"important" の意味は？',['重要な','人気のある','不可能な','役に立つ'],'人気のある＝popular、不可能な＝impossible、役に立つ＝useful。');
+C(2,2,'"famous" に意味がいちばん近いのは？',['well-known','difficult','careful','quiet'],'famous も well-known も「有名な」。');
+C(3,1,'"improve" の意味は？',['改善する','移動する','発明する','証明する'],'改善する＝improve、発明する＝invent、証明する＝prove。');
+C(3,2,'"environment" の意味は？',['環境','政府','経験','娯楽'],'政府＝government、経験＝experience、娯楽＝entertainment。');
+U('eng','be動詞・一般動詞');
+C(1,1,'I (　) a student.',['am','is','are','be'],'I のときの be動詞は am。you は are、he/she/it は is。');
+C(1,1,'(　) you like snow?',['Do','Are','Does','Is'],'like は一般動詞なので、疑問文は Do で始める。');
+C(1,2,'My sister (　) in Sapporo.',['lives','live','living','are live'],'主語が三人称・単数（My sister）で現在の文なので、動詞に s が付く。');
+O(1,2,'「彼は牛乳が好きではありません。」',['he','does','not','like','milk'],'三人称・単数の否定文は does not。後ろの動詞はもとの形にもどる。',['likes'],' ');
+O(1,1,'「あなたはスキーができますか。」',['can','you','ski','?'],'can の疑問文は、can を主語の前に出す。',['do'],' ');
+U('eng','疑問詞');
+C(1,2,'A: (　) is your birthday?　B: It\'s December 25.',['When','Where','Who','What time'],'日付を答えているので「いつ」をたずねる When。What time は時刻をたずねる。');
+C(1,2,'A: (　) presents do you have?　B: I have five.',['How many','How much','How old','How long'],'数を答えているので How many。後ろは複数形（presents）になる。');
+C(1,1,'A: Whose bag is this?　B: It\'s (　).',['mine','my','me','I'],'mine は「私のもの」。my の後ろには名詞が必要（my bag）。');
+O(1,3,'「あなたは昨夜、何を食べましたか。」',['what','did','you','eat last night','?'],'過去の疑問文は did ＋ 主語 ＋ 動詞のもとの形。',['ate'],' ');
+U('eng','進行形・過去形');
+C(1,2,'Look! It (　) now.',['is snowing','snows','snowed','snow'],'「今まさに〜している」は be動詞＋動詞の ing形。');
+C(1,2,'We (　) to the park yesterday.',['went','go','goed','going'],'go の過去形は went（不規則動詞）。yesterday があるので過去形。');
+S(1,3,'過去形をすべて選ぼう。',['saw','bought','sang'],['seen','write'],'see→saw、buy→bought、sing→sang。seen は過去分詞、write は原形。');
+C(2,2,'I (　) a book when you called me.',['was reading','am reading','read to','were reading'],'「電話をくれたとき、読んでいた」は過去進行形。主語が I なので was。');
+U('eng','未来・助動詞');
+O(2,1,'「私は明日、彼女に会うつもりです。」',['I','am','going','to','see','her tomorrow'],'be going to ＋ 動詞のもとの形で、予定を表す。',['seeing'],' ');
+C(2,2,'「外に出てはいけません。もうおそいです。」　You (　) go out. It\'s too late.',["mustn't","don't have to",'can','will'],"must not（mustn't）は「〜してはいけない」。don't have to は「〜しなくてもよい」。");
+C(2,2,"Tomorrow is Sunday. We (　) go to school.",["don't have to","mustn't",'must',"didn't"],'「〜しなくてもよい」は don\'t have to。');
+U('eng','不定詞・動名詞');
+C(2,2,'I went to the shop (　) a present.',['to buy','buy','bought','buying to'],'「〜するために」と目的を表す不定詞（to＋動詞のもとの形）。');
+C(2,2,'I enjoyed (　) with my friends.',['skating','to skate','skate','skated'],'enjoy の後ろは動名詞（ing形）。finish、stop（〜するのをやめる）も同じ。');
+O(2,2,'「私には、することがたくさんあります。」',['I','have','a lot of','things','to','do'],'to do が前の things を説明している（〜するための、〜すべき）。',['doing'],' ');
+O(3,2,'「私にとって、英語を話すことは楽しいです。」（It で始まる文にしよう）',['it','is','fun','for me','to','speak','English'],'It is ... for 人 to 〜。It は to 以下を指す形だけの主語。',['speaking'],' ');
+U('eng','比較');
+C(2,1,'This tree is (　) than that one.',['taller','tall','tallest','more tall'],'than があるので比較級。短い語は er を付ける。');
+C(2,2,'This is the (　) picture of the five.',['most beautiful','more beautiful','beautifulest','beautiful'],'the と of the five（5つの中で）があるので最上級。長い語は most を付ける。');
+O(2,3,'「私の犬は、あなたの犬と同じくらい大きいです。」',['my dog','is','as','big','as','yours'],'as ＋ もとの形 ＋ as で「同じくらい〜」。',['bigger'],' ');
+U('eng','いろいろな文');
+C(2,2,'(　) a lot of stars in the sky.',['There are','There is','It is','They have'],'「〜がある」は There is/are。後ろが複数（stars）なので are。');
+C(2,2,'My father gave (　).',['me a watch','a watch me','to me a watch','for me a watch'],'give ＋ 人 ＋ 物。a watch to me の順ならよい。');
+C(2,3,'This castle (　) in 1583.',['was built','built','is building','was build'],'「建てられた」は受け身：be動詞＋過去分詞。build-built-built。');
+O(3,2,'「その歌は私たちを幸せにします。」',['the song','makes','us','happy'],'make ＋ 人 ＋ 形容詞で「人を〜にする」。',['we'],' ');
+U('eng','現在完了');
+C(3,1,'I have (　) in this town for ten years.',['lived','live','living','lives'],'have ＋ 過去分詞。for ten years（10年間）は「継続」を表す。');
+C(3,2,'I have lived here (　) 2020.',['since','for','from','in'],'since ＋ 始まった時、for ＋ 期間の長さ。');
+O(3,2,'「あなたは今までにオーロラを見たことがありますか。」',['have','you','ever','seen','an aurora','?'],'経験をたずねる現在完了。ever（今までに）は過去分詞の前。',['saw'],' ');
+C(3,3,'It (　) snowing since this morning.',['has been','is','was','have been'],'今朝からずっと続いている動作は、have/has been ＋ ing（現在完了進行形）。');
+U('eng','名詞を説明する形');
+C(3,2,'The girl (　) the piano is my sister.',['playing','plays','played','to playing'],'「ピアノをひいている女の子」。現在分詞が前の名詞を説明する。');
+C(3,2,'This is a letter (　) in English.',['written','writing','wrote','write'],'「英語で書かれた手紙」。過去分詞が前の名詞を説明する。');
+C(3,2,'I have a friend (　) lives in Canada.',['who','which','whose','what'],'説明するものが「人」で、後ろに動詞が続くので who。物なら which。');
+O(3,3,'「私は彼がどこに住んでいるか知りません。」',['I',"don't know",'where','he','lives'],'文の中に入った疑問文（間接疑問文）は、主語＋動詞の順になる。',['does'],' ');
+C(3,3,'If I (　) a bird, I could fly to you.',['were','am','will be','have been'],'現実とちがう願いは仮定法。If ＋ 主語 ＋ 過去形、be動詞は were を使う。');
+
+/* ================= 数学（数が毎回変わる） ================= */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const NZ=(a,b)=>{let v;do v=R(a,b);while(!v);return v};
+const PK=a=>a[R(0,a.length-1)];
+const M=v=>String(v).replace('-','−');
+const P=v=>v<0?`(${M(v)})`:`${v}`;
+const co=(k,x)=>k===1?x:k===-1?'−'+x:M(k)+x;            // 係数
+const ad=(v,x='')=>{if(!v)return'';const n=Math.abs(v);return(v<0?' − ':' + ')+(x&&n===1?'':n)+x};
+const opt=(ok,ws)=>{const r=[ok];for(const w of ws)if(!r.includes(w)&&r.length<4)r.push(w);return r};
+const num=(q,ans,e,unit='')=>({t:'n',q,ans:M(ans),e,unit});
+U('math','正負の数');
+G(1,1,()=>{const a=NZ(-9,9),b=-R(2,9),s=PK([1,-1]);return num(`${M(a)} ${s>0?'+':'−'} (${M(b)})`,a+s*b,s>0?`負の数を足すのは、引くことと同じ。${M(a)} − ${-b} = ${M(a+b)}`:`負の数を引くのは、足すことと同じ。${M(a)} + ${-b} = ${M(a-b)}`)});
+G(1,1,()=>{const a=-R(2,9),b=NZ(-9,9);return num(`(${M(a)}) × ${P(b)}`,a*b,`${b<0?'同じ符号どうしのかけ算は＋':'ちがう符号どうしのかけ算は−'}になる。`)});
+G(1,2,()=>{const a=R(2,9),k=PK([1,0]);return num(k?`−${a}²`:`(−${a})²`,k?-a*a:a*a,k?`2乗するのは ${a} だけ。−(${a}×${a}) = −${a*a}`:`(−${a}) を2回かける。(−${a})×(−${a}) = ${a*a}`)});
+G(1,2,()=>{const b=-R(2,6),c=R(2,6),a=R(1,9);return num(`${a} + (${M(b)}) × ${c}`,a+b*c,`かけ算が先。(${M(b)})×${c} = ${M(b*c)}、そのあと ${a} を足す。`)});
+G(1,1,()=>{const a=R(3,9);return{t:'s',q:`絶対値が ${a} より小さい数を、すべて選ぼう。`,y:[M(-(a-1)),String(a-2),'0'],n:[M(-(a+1)),String(a)],e:`絶対値は0からのきょり。−${a} と ${a} の間にある数をさがす。${a} 自身は入らない。`}});
+G(1,2,()=>{const [n,s]=PK([[60,'2²×3×5'],[72,'2³×3²'],[84,'2²×3×7'],[90,'2×3²×5'],[108,'2²×3³']]);return{t:'c',q:`${n} を素因数分解すると？`,a:opt(s,['2×3×5','2³×3²','2²×3×5','2×3²×5','2²×3³','2²×3×7','2³×3×5'].filter(v=>v!==s)),e:`小さい素数から順にわっていく。${n} = ${s}`}});
+U('math','文字と式・方程式');
+G(1,2,()=>{const x=-R(2,6),a=R(2,6),b=NZ(-9,9);return num(`x = ${M(x)} のとき、${a}x${ad(b)} の値は？`,a*x+b,`${a}×(${M(x)})${ad(b)} = ${M(a*x)}${ad(b)} = ${M(a*x+b)}`)});
+G(1,2,()=>{const a=R(2,7),b=NZ(-7,7),c=R(2,5),d=NZ(-7,7);const f=(p,q)=>co(p,'x')+ad(q);return{t:'c',q:`(${a}x${ad(b)}) − (${c}x${ad(d)}) を計算すると？`,a:opt(a===c?M(b-d)==='0'?'0':M(b-d):f(a-c,b-d),[f(a-c||1,b+d),f(a+c,b-d),f(a+c,b+d),f(a-c||2,d-b+1)]),e:'ひき算のかっこを外すと、中の符号がすべて変わる。文字の項と数の項を、それぞれまとめよう。'}});
+G(1,2,()=>{const x=NZ(-8,9),a=R(2,8),b=NZ(-9,9);return num(`${a}x${ad(b)} = ${M(a*x+b)} の解は x = ？`,x,`${b>0?b+' を引いて':-b+' を足して'} ${a}x = ${M(a*x)}。両辺を ${a} でわる。`)});
+G(1,3,()=>{const x=NZ(-6,8),c=R(2,4),a=c+R(1,4),b=NZ(-9,9),d=a*x+b-c*x;return num(`${a}x${ad(b)} = ${c}x${ad(d)} の解は x = ？`,x,`文字を左、数を右に移項する。${co(a-c,'x')} = ${M(d-b)} となる。移項すると符号が変わる。`)});
+G(1,3,()=>{const n=R(4,9),p=R(3,5),r=R(1,p-1),q=p+R(1,2),t=n*p+r,l=q*n-t;return l>0?num(`クッキーを1人に ${p} 個ずつ配ると ${r} 個あまり、${q} 個ずつ配ると ${l} 個たりない。人数は？`,n,`人数をx人とすると、${p}x + ${r} = ${q}x − ${l}。クッキーの数を2通りで表す。`,'人'):num(`1個80円のクッキーを何個かと、100円の箱1つを買うと ${80*n+100} 円だった。クッキーは何個？`,n,`個数をx個とすると、80x + 100 = ${80*n+100}`,'個')});
+U('math','比例と反比例・図形');
+G(1,2,()=>{const a=NZ(-6,6),x=R(2,4),z=NZ(-5,5);return num(`y は x に比例し、x = ${x} のとき y = ${M(a*x)}。x = ${M(z)} のとき y は？`,a*z,`y = ax に代入すると a = ${M(a)}。だから y = ${co(a,'x')}。`)});
+G(1,3,()=>{const x=R(2,6),k=x*R(2,6)*2,z=2;return num(`y は x に反比例し、x = ${x} のとき y = ${k/x}。x = ${z} のとき y は？`,k/z,`反比例では xy が一定。${x}×${k/x} = ${k} なので、y = ${k}÷${z}。`)});
+G(1,3,()=>{const [r,a]=PK([[6,60],[6,120],[9,120],[12,90],[3,120],[8,90]]);return{t:'c',q:`半径 ${r}cm、中心角 ${a}° のおうぎ形の面積は？`,a:opt(`${r*r*a/360}π cm²`,[`${2*r*a/360}π cm²`,`${r*r}π cm²`,`${r*r*a/180}π cm²`,`${r*a/360+1}π cm²`]),e:`円の面積 ${r*r}π に、${a}/360 をかける。`}});
+U('math','式の計算・連立方程式');
+G(2,1,()=>{const a=R(2,5),b=R(2,5),c=R(2,4),d=R(2,4);return{t:'c',q:`${a}x²y × ${b}xy² を計算すると？`,a:opt(`${a*b}x³y³`,[`${a*b}x²y²`,`${a+b}x³y³`,`${a*b}xy`,`${a*b}x³y²`]),e:'係数どうし、同じ文字どうしをかける。x²×x = x³、y×y² = y³。'}});
+G(2,2,()=>{const x=NZ(-5,6),y=NZ(-5,6),b=R(1,4);return num(`連立方程式　x + y = ${M(x+y)}、x − ${co(b,'y')} = ${M(x-b*y)}　の解。x = ？`,x,`上の式から下の式を引くと ${b+1}y = ${M((b+1)*y)}、y = ${M(y)}。x + y = ${M(x+y)} にもどすと x = ${M(x)}。`)});
+G(2,3,()=>{const a=R(2,8),b=R(2,8);return num(`1個120円のベルと1個200円の星を、合わせて ${a+b} 個買うと ${120*a+200*b} 円だった。ベルは何個？`,a,`ベルx個、星y個とすると、x + y = ${a+b}、120x + 200y = ${120*a+200*b}。`,'個')});
+U('math','一次関数');
+G(2,1,()=>{const a=NZ(-6,6),b=NZ(-8,8);return num(`直線 y = ${co(a,'x')}${ad(b)} の傾きは？`,a,`y = ax + b で、a が傾き、b が切片。この直線の切片は ${M(b)}。`)});
+G(2,2,()=>{const a=NZ(-4,5),b=NZ(-6,6),x=R(1,3),z=x+R(1,3);return num(`2点 (${x}, ${M(a*x+b)})、(${z}, ${M(a*z+b)}) を通る直線の傾きは？`,a,`傾き＝yの増加量÷xの増加量＝${M(a*(z-x))}÷${z-x} = ${M(a)}`)});
+G(2,3,()=>{const x=NZ(-4,4),a=R(1,3),c=-R(1,3),y=NZ(-5,6);return num(`直線 y = ${co(a,'x')}${ad(y-a*x)} と y = ${co(c,'x')}${ad(y-c*x)} の交点の x 座標は？`,x,`2つの式の右辺を等しいとおいて解く。交点は (${M(x)}, ${M(y)})。`)});
+U('math','図形・確率');
+G(2,2,()=>{const n=R(5,10);return num(`${n}角形の内角の和は何度？`,180*(n-2),`${n}角形は、1つの頂点から引いた対角線で三角形 ${n-2} 個に分けられる。180°×${n-2}`,'°')});
+G(2,1,()=>{const a=R(35,75),b=R(40,75);return num(`三角形の2つの内角が ${a}° と ${b}°。残りの内角ととなり合う外角は何度？`,a+b,`外角は、となり合わない2つの内角の和に等しい。${a}+${b} = ${a+b}`,'°')});
+G(2,2,()=>{const a=R(20,75);return num(`二等辺三角形の底角の1つが ${a}°。頂角は何度？`,180-2*a,`2つの底角は等しい。180 − ${a}×2 = ${180-2*a}`,'°')});
+G(2,2,()=>PK([{t:'c',q:'大小2つのさいころを投げる。目の和が 5 になる確率は？',a:['1/9','1/6','5/36','1/12'],e:'全部で36通り。和が5は (1,4)(2,3)(3,2)(4,1) の4通り。4/36 = 1/9。'},{t:'c',q:'大小2つのさいころを投げる。同じ目が出る確率は？',a:['1/6','1/36','1/12','1/3'],e:'同じ目は6通り。6/36 = 1/6。'},{t:'c',q:'3枚のコインを投げる。3枚とも表になる確率は？',a:['1/8','1/3','1/6','3/8'],e:'表裏の出方は 2×2×2 = 8通り。全部表は1通り。'},{t:'c',q:'赤玉2個、白玉3個の袋から同時に2個取り出す。2個とも白の確率は？',a:['3/10','9/25','3/5','1/10'],e:'取り出し方は10通り、2個とも白は3通り。'}]));
+U('math','展開・因数分解');
+G(3,1,()=>{const a=NZ(-7,7),b=NZ(-7,7);const f=(p,q)=>`x²${ad(p,'x')}${ad(q)}`;return{t:'c',q:`(x${ad(a)})(x${ad(b)}) を展開すると？`,a:opt(f(a+b,a*b),[f(a*b,a+b),f(-(a+b)||1,a*b),f(a+b,-a*b),f(a+b+2,a*b)]),e:`x の係数は和（${M(a+b)}）、数の項は積（${M(a*b)}）。`}});
+G(3,2,()=>{let a=NZ(-8,8),b;do b=NZ(-8,8);while(b===a||b===-a);const f=(p,q)=>{[p,q]=p>q?[p,q]:[q,p];return`(x${ad(p)})(x${ad(q)})`};return{t:'c',q:`x²${ad(a+b,'x')}${ad(a*b)} を因数分解すると？`,a:opt(f(a,b),[f(-a,-b),f(-a,b),f(a,-b)]),e:`足して ${M(a+b)}、かけて ${M(a*b)} になる2つの数をさがす。`}});
+G(3,2,()=>{const a=R(21,49),b=50;return num(`工夫して計算しよう。${b+a%9+1}² − ${b-a%9-1}²`,4*b*(a%9+1),`a² − b² = (a+b)(a−b) を使う。${2*b} × ${2*(a%9+1)}`)});
+U('math','平方根');
+G(3,1,()=>{const a=R(2,6),b=PK([2,3,5,7]);return{t:'c',q:`√${a*a*b} を a√b の形（中をできるだけ小さく）にすると？`,a:opt(`${a}√${b}`,[`${b}√${a}`,`${a*a}√${b}`,`${a+1}√${b}`,`${a}√${b*a}`]),e:`${a*a*b} = ${a}²×${b}。2乗の数は √ の外に出せる。`}});
+G(3,2,()=>{const b=PK([2,3,5]),a=R(3,6),c=R(1,2);return{t:'c',q:`√${a*a*b} − ${c===1?'':c}√${b} を計算すると？`,a:opt(`${a-c===1?'':a-c}√${b}`,[`√${a*a*b-c*c*b}`,`${a+c}√${b}`,`${a}√${b}`,`${a-c}`]),e:`√${a*a*b} = ${a}√${b}。√ の中が同じなら、文字と同じようにまとめられる。`}});
+G(3,2,()=>{const n=R(2,7);return num(`${n} < √a < ${n+1} となる自然数 a は何個ある？`,2*n,`2乗すると ${n*n} < a < ${(n+1)*(n+1)}。${n*n+1} から ${(n+1)*(n+1)-1} までの個数。`,'個')});
+U('math','二次方程式');
+G(3,2,()=>{let a=R(2,9),b=-R(1,8);if(a===-b)a++;return num(`x²${ad(-(a+b),'x')}${ad(a*b)} = 0 の解のうち、大きいほうは？`,a,`(x − ${a})(x + ${-b}) = 0 と因数分解できる。解は ${a} と ${M(b)}。`)});
+G(3,3,()=>{const n=R(4,11);return num(`連続する2つの自然数の積が ${n*(n+1)}。小さいほうの数は？`,n,`小さいほうを x とすると x(x+1) = ${n*(n+1)}。自然数なので負の解は使わない。`)});
+U('math','関数 y=ax²・相似・円');
+G(3,2,()=>{const a=NZ(-3,4),x=R(2,3),z=-R(1,5);return num(`y は x² に比例し、x = ${x} のとき y = ${M(a*x*x)}。x = ${M(z)} のとき y は？`,a*z*z,`y = ax² に代入すると a = ${M(a)}。y = ${co(a,'x²')}`)});
+G(3,3,()=>{const a=R(1,3),p=R(1,3),q=p+R(1,3);return num(`y = ${co(a,'x²')} で、x が ${p} から ${q} まで増えるときの変化の割合は？`,a*(p+q),`(${a*q*q} − ${a*p*p}) ÷ (${q} − ${p}) = ${a*(p+q)}`)});
+G(3,2,()=>{const k=R(2,4),a=R(3,8),b=R(3,8);return num(`△ABC∽△DEF。AB = ${a}cm、DE = ${a*k}cm、BC = ${b}cm のとき、EF は何cm？`,b*k,`相似比は ${a}:${a*k} = 1:${k}。対応する辺はすべて ${k} 倍になる。`,'cm')});
+G(3,2,()=>{const a=R(25,80);return num(`同じ弧に対する中心角が ${2*a}° のとき、円周角は何度？`,a,`円周角は、中心角の半分。${2*a}÷2 = ${a}`,'°')});
+return QB})();
+/* トナカイと5つの塔：ゲーム本体（3Dは World、問題は QB） */
+const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const KEYS=['koku','math','sci','soc','eng'];
+const TOWER={
+  koku:{n:'国語',t:'ことばの塔',boss:'スミフクロウ',mini:'すずりん',hi:'ことばは筆の先から生まれる。おぬしの筆は、たしかかな？',bye:'みごとじゃ。この包みは、おぬしに返そう。'},
+  math:{n:'数学',t:'かたちの塔',boss:'カクゴーレム',mini:'コンパッチ',hi:'……カク。答えまでの、すじ道を、しめせ。',bye:'……すじ道、美しい。プレゼント、返す。'},
+  sci:{n:'理科',t:'ふしぎの塔',boss:'フラスコドラゴン',mini:'シケンダケ',hi:'「なぜ？」って思う気もちが、ぼくの炎のもとなんだ！',bye:'きみの「なぜ？」、すごく熱かった！ これ、返すね。'},
+  soc:{n:'社会',t:'めぐりの塔',boss:'チズガメ',mini:'ハニボウ',hi:'わしのこうらには、世界と時代がのっておる。ゆっくり行こうかの。',bye:'よい旅じゃった。ほれ、預かっておった包みじゃ。'},
+  eng:{n:'英語',t:'てがみの塔',boss:'ポストフォックス',mini:'フートン',hi:'Hello! 読めない手紙は、届かないのと同じだよ？',bye:'Perfect! このプレゼント、ちゃんと届けてね。'},
+  last:{n:'氷の城',t:'ふぶきの城',boss:'ふぶきの王',hi:'……なぜ来た。わたしのところへは、だれも来なかったのに。'}};
+const GIFT={
+  nose:['赤い鼻','かいしんを出せる時間が1.5倍になる'], glove:['毛糸の手ぶくろ','戦いごとに、最初の1回はダメージを受けない'],
+  cocoa:['ホットココア','戦いに勝つたび、♥が2つ回復する'], bell:['ひらめきの鈴','ヒントを使える回数が1回ふえる'],
+  sled:['銀のそり','「雪玉」のダメージ＋1'], star:['星のかざり','2回続けて正解すると連続ボーナスが付く（ふつうは3回）'],
+  sock:['大きなくつした','♥の上限が1つふえる'], aurora:['オーロラの玉','「オーロラ」のダメージ＋1'],
+  snowman:['雪だるまの友だち','戦いごとに1回、まちがえても連続が切れない'], horn:['金の角','かいしんのダメージがさらに＋1']};
+const SK={1:{n:'雪玉',l:'やさしい',d:1},2:{n:'つの突進',l:'ふつう',d:2},3:{n:'オーロラ',l:'むずかしい',d:3}};
+const TYPE={c:'1つ選ぶ',o:'順番に並べる',s:'すべて選ぶ',n:'数を入れる'};
+
+/* ---------- 記録 ---------- */
+const SAVE='tonakai5tou-v1', blank=()=>({grade:0,cleared:[],gifts:[],lit:{},note:{},ok:0,ng:0,best:0,done:false,seen:false,name:'',snd:true});
+let S=blank(); try{ S=Object.assign(S,JSON.parse(localStorage.getItem(SAVE)||'{}')) }catch(e){}
+const save=()=>{ try{ localStorage.setItem(SAVE,JSON.stringify(S)) }catch(e){} };
+const pool=k=>QB[k].filter(q=>q.g<=S.grade), total=()=>KEYS.reduce((a,k)=>a+pool(k).length,0);
+const litList=()=>Object.keys(S.lit).filter(id=>BY[id]&&BY[id].g<=S.grade).sort((a,b)=>S.lit[a]-S.lit[b]).map(id=>BY[id].s), BY={}; KEYS.forEach(k=>QB[k].forEach(q=>BY[q.id]=q));
+const mapState=()=>({cleared:S.cleared,open:S.cleared.length===5,done:S.done,lights:litList(),sel:selT});
+const shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]] } return a };
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmt=s=>esc(s).replace(/【(.+?)】/g,'<em class="mark">$1</em>').replace(/\(　\)/g,'<span class="blank" role="img" aria-label="空らん"></span>');
+const ansText=q=>q.t==='c'?q.a[0]:q.t==='o'?q.a.join(q.j||''):q.t==='s'?q.y.join('、'):q.ans+(q.unit||'');
+
+/* ---------- 音 ---------- */
+let AC,master,bgmG,cur='',bgmSrc,want='';
+const FX={
+  tone(f,t=0,d=.5,v=.16,ty='sine'){ if(!AC||!S.snd) return; const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t; o.type=ty;o.frequency.value=f; g.gain.setValueAtTime(0,n); g.gain.linearRampToValueAtTime(v,n+.008); g.gain.exponentialRampToValueAtTime(.0001,n+d); o.connect(g).connect(master); o.start(n); o.stop(n+d+.05) },
+  bell(f,t=0,v=.14){ this.tone(f,t,1.1,v); this.tone(f*2.76,t,.5,v*.35); this.tone(f*5.4,t,.22,v*.18) },
+  noise(t,d,f0,f1,v=.2){ if(!AC||!S.snd) return; const n=AC.currentTime+t,b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),x=b.getChannelData(0); for(let i=0;i<x.length;i++) x[i]=(Math.random()*2-1)*(1-i/x.length); const s=AC.createBufferSource(),q=AC.createBiquadFilter(),g=AC.createGain(); s.buffer=b; q.type='bandpass'; q.Q.value=.8; q.frequency.setValueAtTime(f0,n); q.frequency.exponentialRampToValueAtTime(f1,n+d); g.gain.value=v; s.connect(q).connect(g).connect(master); s.start(n) },
+  tap(){ this.noise(0,.05,2600,1400,.16) }, page(){ this.noise(0,.55,900,3200,.22); this.noise(.5,.12,500,200,.25) },
+  ok(c){ const b=784*2**(Math.min(c,8)/12*1); [1,1.26,1.5,2].forEach((r,i)=>this.bell(b*r,i*.07)) }, ng(){ this.tone(196,0,.35,.14,'triangle'); this.tone(165,.14,.5,.14,'triangle') },
+  hit(k){ if(k===3) [523,659,784,988,1175,1568].forEach((f,i)=>this.tone(f,i*.1,1.2,.07)); this.noise(k===3?1.05:k===2?.45:.55,.3,1200,180,.5) }, hurt(){ this.noise(.4,.3,600,120,.5) },
+  win(){ [523,659,784,1047,784,1047,1319].forEach((f,i)=>this.bell(f,i*.12,.13)) }, light(){ this.bell(1568,0,.08); this.bell(2093,.09,.08) } };
+function audioOn(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=.8; master.connect(AC.destination); bgmG=AC.createGain(); bgmG.gain.value=.34; bgmG.connect(AC.destination) }catch(e){ return } } if(AC.state==='suspended') AC.resume(); if(want&&want!==cur) music(want) }
+const loadBgm=n=>window.BGM&&BGM[n]?Promise.resolve():new Promise((r,j)=>{ const s=document.createElement('script'); s.src=`audio/${n}.js`; s.onload=r; s.onerror=j; document.head.append(s) });
+async function music(n){ want=n; if(!AC||!S.snd||cur===n) return; cur=n; try{ await loadBgm(n); const B=BGM[n]; if(!B.buf){ const s=atob(B.b64),u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); B.b64=''; B.buf=await AC.decodeAudioData(u.buffer) } if(cur!==n) return; stopBgm(); const s=AC.createBufferSource(),g=AC.createGain(); s.buffer=B.buf; s.loop=true; s.loopStart=B.loop; s.loopEnd=B.loop*2; g.gain.setValueAtTime(0,AC.currentTime); g.gain.linearRampToValueAtTime(1,AC.currentTime+.6); s.connect(g).connect(bgmG); s.start(); bgmSrc={s,g} }catch(e){ cur='' } }
+function stopBgm(){ if(bgmSrc){ const {s,g}=bgmSrc; g.gain.setTargetAtTime(0,AC.currentTime,.25); s.stop(AC.currentTime+1.4); bgmSrc=null } }
+function setSnd(v){ S.snd=v; save(); if(!v){ stopBgm(); cur='' } else { audioOn(); music(want) } drawSnd() }
+const drawSnd=()=>$$('.snd').forEach(b=>{ b.setAttribute('aria-pressed',S.snd); $('span',b).textContent=S.snd?'音 あり':'音 なし' });
+document.addEventListener('visibilitychange',()=>{ if(AC) document.hidden?AC.suspend():AC.resume() });
+
+/* ---------- 画面 ---------- */
+let scr='',selT='koku';
+function show(id){ scr=id; $$('.scr').forEach(e=>e.hidden=e.id!==id); document.body.dataset.scr=id; fit() }
+function fit(){ if(!scr||!window.World||!World.stage) return; const w=innerWidth,h=innerHeight, p=$('#'+scr+' [data-panel]'), top=$('#'+scr+' [data-top]'); let t=top?top.getBoundingClientRect().bottom:0, b=p?p.getBoundingClientRect().top:h; if(scr==='title'||scr==='end'){ t=0; b=h } World.stage(0,t,w,Math.max(130,b-t)) }
+addEventListener('resize',()=>requestAnimationFrame(fit)); new ResizeObserver(()=>fit()).observe(document.body);
+const say=(t,ms=1900)=>{ const e=$('#toast'); e.textContent=t; e.classList.add('on'); clearTimeout(say.t); say.t=setTimeout(()=>e.classList.remove('on'),ms) };
+const focus=e=>e&&setTimeout(()=>e.focus({preventScroll:true}),30);
+function dlg(html,cls=''){ const d=$('#dlg'); d.className='sheet '+cls; $('#dlgBody').innerHTML=html; if(!d.open) d.showModal(); d.scrollTop=0; return d }
+const closeDlg=()=>$('#dlg').open&&$('#dlg').close();
+
+/* 表紙 */
+function title(){ show('title'); music('tree'); $('#start').textContent=S.grade?'つづきから遊ぶ':'絵本をひらく'; $('#titleNote').textContent=S.grade?`中${S.grade}まで・ツリーの明かり ${litList().length} / ${total()}`:'5教科の問題に答えて、プレゼントを取り返そう。登録はいりません。' }
+$('#start').onclick=()=>{ audioOn(); FX.page(); if(!S.grade) return grade(); S.seen?toMap():story() };
+function grade(){ const d=dlg(`<h2>どこまで習った？</h2><p>選んだ学年までの問題が出ます。あとで変えられます。</p><div class="col">${[1,2,3].map(g=>`<button class="btn big" data-g="${g}"><b>中${g}</b><span>${['中1の問題','中1〜中2の問題','中1〜中3の問題'][g-1]}</span></button>`).join('')}</div><p class="small">まだ習っていない問題が出たら、解説を読んで先取りしよう。</p>`); $$('[data-g]',d).forEach(b=>b.onclick=()=>{ const f=!S.seen; S.grade=+b.dataset.g; save(); closeDlg(); FX.ok(0); f?story():toMap() }) }
+/* 物語 */
+const TALE=[['story1','12月24日の夜。とつぜんの大ふぶきが、サンタのふくろをさらっていった。','プレゼントは夜空をまい、雪原の「5つの塔」へ飛びこんでしまった。'],['story2','サンタは残りの家へ急がなければならない。そこで名のり出たのが、見習いトナカイのポロ。','塔の番人は、問いに答えた者にだけプレゼントを返すという。さあ、出発だ。']];
+function story(i=0){ show('story'); const t=TALE[i]; $('#storyImg').src=IMG[t[0]]; $('#storyText').innerHTML=`<p>${t[1]}</p><p>${t[2]}</p>`; $('#storyNext').textContent=i<TALE.length-1?'ページをめくる':'塔へ向かう'; $('#storyNext').onclick=()=>{ FX.page(); if(i<TALE.length-1) story(i+1); else { S.seen=true; save(); toMap() } }; $('#storySkip').onclick=()=>{ S.seen=true; save(); toMap() }; $('#storySkip').hidden=i===TALE.length-1; focus($('#storyNext')) }
+
+/* 地図 */
+let first=true;
+async function toMap(){ if(!S.grade) return grade(); if(S.cleared.length===5&&!S.done) selT='last'; else if(selT==='last'&&!S.done||S.cleared.includes(selT)&&S.cleared.length<5) selT=KEYS.find(k=>!S.cleared.includes(k))||'last'; show('map'); drawMap(); music('tree'); FX.page(); const f=first; first=false; const id=toMap.id=(toMap.id||0)+1; await World.goMap({...mapState(),sel:'tree'},f); await World.wait(f?.5:1.5); if(scr==='map'&&id===toMap.id) World.walk(selT) }
+function drawMap(){ const L=KEYS.concat(S.cleared.length===5?['last']:[]); $('#lights').innerHTML=`<span class="pre">ツリーの</span>明かり <b class="num">${litList().length}</b><span class="num"> / ${total()}</span>`;
+  $('#towers').innerHTML=L.map(k=>{ const c=k==='last'?S.done:S.cleared.includes(k); return `<button class="tower s-${k}" data-k="${k}" aria-pressed="${k===selT}"><b>${TOWER[k].n}</b><span>${c?'✓ 取り返した':k==='last'?'さいごの塔':'まだ'}</span></button>` }).join('');
+  $$('.tower').forEach(b=>b.onclick=()=>{ FX.tap(); pickT(b.dataset.k) }); infoT(); const n=Object.values(S.note).filter(x=>!x.fix).length; $('#noteBtn span').textContent=n?`ノート（${n}）`:'ノート' }
+function pickT(k){ toMap.id++; selT=k; $$('.tower').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); infoT(); World.walk(k) }
+function infoT(){ const k=selT,t=TOWER[k],c=k==='last'?S.done:S.cleared.includes(k); $('#tName').textContent=t.t; $('#tInfo').textContent=k==='last'?'5教科すべての問題が出る、さいごの戦い。まちがえたことのある問題ほど、出やすくなる。':c?`番人：${t.boss}　プレゼントは取り返した。明かりをふやしに、もう一度登れるよ。`:`番人：${t.boss}　3階まで登って、プレゼントを取り返そう。`; $('#climb').textContent=c?'もう一度登る':k==='last'?'城へ入る':'この塔に登る' }
+$('#climb').onclick=()=>{ audioOn(); selT==='last'?startLast():startTower(selT) };
+$('#noteBtn').onclick=()=>{ FX.tap(); notebook() }; $$('.menuBtn').forEach(b=>b.onclick=()=>{ FX.tap(); menu() });
+$('#cv').addEventListener('click',e=>{ if(scr==='map'){ const k=World.pick(e.clientX,e.clientY); if(k){ FX.tap(); pickT(k) } } });
+function menu(){ const inB=scr==='battle'; const g=S.gifts.concat(B?B.got:[]).map(k=>`<li><img src="${IMG['it-'+k]}" alt=""><div><b>${GIFT[k][0]}</b><br>${GIFT[k][1]}</div></li>`).join('');
+  const d=dlg(`<h2>メニュー</h2><div class="col"><button class="btn snd" aria-pressed="${S.snd}"><span></span></button>${inB?'<button class="btn" id="mQuit">塔を出て地図にもどる</button>':`<button class="btn" id="mGrade">学年を変える（いま：中${S.grade}まで）</button><button class="btn" id="mStory">はじまりの物語を読む</button><button class="btn" id="mPhoto">ツリーの写真をとる</button>`}</div><h3>もらった贈り物</h3>${g?`<ul class="gifts">${g}</ul>`:'<p>まだありません。塔の1階と2階で勝つと、1つずつ選べます。</p>'}<h3>あそびかた</h3><p>技を選ぶと、そのむずかしさの問題が出ます。正解で攻撃、まちがえると♥が減ります。帯がなくなる前に正解すると「かいしん」でダメージ＋1。時間が切れても、減点はありません。</p><p>まちがえた問題は「なかなおりの鈴」でもう一度挑戦できます。正解すると♥が回復し、ツリーに明かりがつきます。</p>${inB?'':'<button class="link" id="mReset">記録をすべて消して最初から</button>'}<p class="small">絵：Codex・Nano Banana（AI生成）　曲：もみの木／God Rest Ye Merry, Gentlemen／シェドリック／We Wish You a Merry Christmas（編曲・自作）　制作：H.M Works</p>`);
+  drawSnd(); $('.snd',d).onclick=()=>setSnd(!S.snd); const on=(i,f)=>{ const e=$(i,d); if(e) e.onclick=f }; on('#mQuit',()=>{ dlg(`<h2>塔を出ますか？</h2><p>${B&&B.got.length?'この塔でもらった贈り物は置いていき、':''}次は1階からになります。ツリーの明かりとノートは残ります。</p><div class="row"><button class="btn" id="qNo">たたかいを続ける</button><button class="btn main" id="qYes">塔を出る</button></div>`); $('#qNo').onclick=closeDlg; $('#qYes').onclick=()=>{ closeDlg(); B=null; toMap() } }); on('#mGrade',grade); on('#mStory',()=>{ closeDlg(); story() }); on('#mPhoto',()=>{ closeDlg(); photo() });
+  on('#mReset',()=>{ dlg(`<h2>記録をすべて消しますか？</h2><p>ツリーの明かり ${litList().length}個、取り返したプレゼント、まちがいノートが消えます。もとにはもどせません。</p><div class="row"><button class="btn" id="rNo">消さない</button><button class="btn danger" id="rYes">すべて消す</button></div>`); $('#rNo').onclick=closeDlg; $('#rYes').onclick=()=>{ const s=S.snd; S=blank(); S.snd=s; save(); closeDlg(); selT='koku'; title(); World.lights([],false,[]) } }) }
+const recHtml=n=>`<li class="s-${n.q.s}"><span class="tag">${TOWER[n.q.s].n}・${esc(n.q.u)}</span><p class="q">${fmt(n.q.q)}</p><p class="a">答え：<b>${esc(ansText(n.q))}</b></p><p class="e">${esc(n.q.e)}</p>${n.fix?'<p class="fix">✓ なかなおりした</p>':''}</li>`;
+function notebook(){ const L=Object.values(S.note).sort((a,b)=>(a.fix-b.fix)||b.at-a.at); const d=dlg(`<h2>まちがいノート</h2>${L.length?`<p>ここにある問題は「なかなおりの鈴」で出てきます。答えを見てから挑戦しても大丈夫。</p><ul class="recs">${L.map(recHtml).join('')}</ul>`:'<p>まだ何もありません。まちがえた問題が、解説つきでここにたまります。</p>'}`,'wide') }
+
+/* ---------- 問題を選ぶ ---------- */
+let used={};
+function make(q){ if(q.t!=='g') return {...q}; const v=q.f(); return {...v,id:q.id,s:q.s,u:q.u,g:q.g,d:q.d} }
+function draw(k,d,avoid=[]){ let P=pool(k).filter(q=>!avoid.includes(q.id)); if(!P.length) P=pool(k); used[k]||=new Set(); const score=q=>Math.abs(q.d-d)*10+(used[k].has(q.id)?14:0)+(S.lit[q.id]?3:0)+(q.g===S.grade?0:1.5)+Math.random()*4; const q=P.map(q=>[score(q),q]).sort((a,b)=>a[0]-b[0])[0][1]; used[k].add(q.id); return make(q) }
+
+/* ---------- 戦い ---------- */
+let B=null;
+const has=g=>S.gifts.includes(g)||!!B&&B.got.includes(g);
+function newB(k){ const m=5+(has('sock')?1:0); return {k,floor:0,hp:m,max:m,combo:0,best:0,ok:0,ng:0,miss:[],missF:[],tick:0,turn:0,busy:false,newLit:0,got:[],queue:Object.values(S.note).filter(n=>!n.fix&&n.q.s===k&&n.q.g<=S.grade).sort((a,b)=>a.at-b.at).map(n=>({q:n.q,at:-9}))} }
+const FLOOR=k=>[{e:'mini-'+k,n:TOWER[k].mini,hp:6,h:2.6},{e:'mini-'+k,n:TOWER[k].mini+'きょうだい',hp:9,h:2.9,pair:true},{e:'boss-'+k,n:TOWER[k].boss,hp:14,h:4.7,boss:true}];
+async function startTower(k){ used[k]=new Set(); B=newB(k); await floor(true) }
+async function floor(fresh){ const b=B,f=FLOOR(b.k)[b.floor]; Object.assign(b,{f,ehp:f.hp,emax:f.hp,turn:0,hints:1+(has('bell')?1:0),glove:has('glove'),snowman:has('snowman'),charged:false,missF:[]}); show('battle'); hud(); panel(`<p class="msg">${b.floor+1}階へ……</p>`); music(f.boss?'boss':'battle'); FX.page();
+  if(fresh) await World.goBattle(b.k,f.e,f.h,f.pair); else await World.nextEnemy(f.e,f.h,f.pair); if(B!==b) return;
+  if(f.boss) talk(f.n,TOWER[b.k].hi,()=>choose()); else { say(`${f.n} あらわる！`,1400); choose() } }
+function hud(){ const b=B; $('#hFloor').textContent=b.last?TOWER.last.t:`${TOWER[b.k].t} ${b.floor+1}/3階`; $('#hp').innerHTML=Array.from({length:b.max},(_,i)=>`<i class="${i<b.hp?'on':''}">♥</i>`).join(''); $('#hp').setAttribute('aria-label',`ポロの体力 ${b.hp} / ${b.max}`); $('#combo').textContent=b.combo>1?`${b.combo}連続`:''; $('#eName').textContent=b.f.n; const r=b.ehp/b.emax; $('#eBar i').style.transform=`scaleX(${Math.max(0,r)})`; $('#eNum').textContent=b.last?`結晶 あと${b.ehp}`:`${Math.max(0,b.ehp)} / ${b.emax}`; $('#battle').className='scr s-'+b.k }
+function panel(h){ const p=$('#panel'); p.innerHTML=h; p.scrollTop=0; requestAnimationFrame(fit) }
+function talk(who,text,next,label='こたえる'){ panel(`<div class="talk"><b>${who}</b><p>${text}</p></div><div class="foot"><button class="btn main" id="tk">${label}</button></div>`); $('#tk').onclick=()=>{ FX.tap(); next() }; focus($('#tk')) }
+function retryQ(){ const b=B; const L=b.queue.filter(x=>b.tick-x.at>=2); return L[0] }
+function choose(){ const b=B; if(!b) return; b.busy=false; b.turn++; b.tick++; if(b.last) return chooseLast();
+  const ch=b.f.boss?b.turn%4===0:b.f.pair&&b.turn%5===0; b.charged=ch; World.charge(ch); if(ch) FX.tone(110,0,.9,.14,'sawtooth');
+  const r=retryQ(); const dm=k=>SK[k].d+(k===1&&has('sled')?1:0)+(k===3&&has('aurora')?1:0);
+  panel(`${ch?`<p class="warn">⚠ ${b.f.n}が力をためている。まちがえると♥−2、正解すればダメージ＋2。</p>`:'<p class="msg">どの技でいく？</p>'}<div class="skills${r?' four':''}">${[1,2,3].map(k=>`<button class="skill k${k}" data-k="${k}"><b>${SK[k].n}</b><span>${SK[k].l}</span><strong>ダメージ ${dm(k)}</strong></button>`).join('')}${r?`<button class="skill bell" data-k="r"><b>なかなおりの鈴</b><span>前にまちがえた問題</span><strong>ダメージ 2・♥回復</strong></button>`:''}</div>`);
+  $$('.skill').forEach(e=>e.onclick=()=>{ FX.tap(); const k=e.dataset.k; if(k==='r'){ b.queue=b.queue.filter(x=>x!==r); ask({...r.q},'r') } else ask(draw(b.k,+k,b.queue.map(x=>x.q.id)),+k,dm(+k)) }) }
+
+function ask(q,kind,dmg=2){ const b=B; b.q=q; b.kind=kind; b.dmg=dmg; b.hint=false; const lim=({1:12,2:18,3:26}[kind]||20)*({o:1.4,s:1.3,n:1.6}[q.t]||1)*(has('nose')?1.5:1); b.t0=performance.now(); b.lim=lim*1000;
+  panel(`<div class="qhead"><span class="tag">${TOWER[q.s].n}・${esc(q.u)}</span><span class="ty">${TYPE[q.t]}</span><span class="crit" style="--t:${lim}s"><i></i><em>かいしん</em></span><button class="btn mini" id="hint" ${b.hints?'':'hidden'}>ヒント（あと${b.hints}）</button></div><p class="qtext ${q.q.length>38?'long':''}">${fmt(q.q)}</p><div id="ans"></div>`);
+  $('.crit i').addEventListener('animationend',()=>$('.crit')?.classList.add('off')); RENDER[q.t](q,$('#ans')); $('#hint').onclick=()=>{ if(b.hint||!b.hints||b.busy) return; b.hint=true; b.hints--; FX.light(); $('#hint').hidden=true; HINT[q.t](q) } }
+const mk=(c,h,p)=>{ const e=document.createElement(c==='div'?'div':'button'); if(c!=='div'){ e.className=c; e.type='button' } e.innerHTML=h; p&&p.append(e); return e };
+const RENDER={
+  c(q,A){ A.className='choices'; q.view||=shuffle(q.a); q.view.forEach((v,i)=>{ const e=mk('opt',`<i>${'アイウエ'[i]}</i><span>${fmt(v)}</span>`,A); e.dataset.v=v; e.onclick=()=>judge(v===q.a[0],v,e) }) },
+  s(q,A){ A.className='multi'; q.view||=shuffle([...q.y,...q.n]); const g=mk('div','',A); g.className='choices'; q.view.forEach(v=>{ const e=mk('opt chk',`<i aria-hidden="true"></i><span>${esc(v)}</span>`,g); e.dataset.v=v; e.setAttribute('aria-pressed','false'); e.onclick=()=>{ FX.tap(); e.setAttribute('aria-pressed',e.getAttribute('aria-pressed')!=='true'); go.disabled=!$('[aria-pressed=true]',g) } }); const go=mk('btn main','これで決める',A); go.disabled=true; go.onclick=()=>{ const p=$$('[aria-pressed=true]',g).map(e=>e.dataset.v); judge(p.length===q.y.length&&p.every(v=>q.y.includes(v)),p.join('、'),go) } },
+  o(q,A){ A.className='order'; q.view||=shuffle([...q.a,...q.x]); if(q.view.join()===q.a.join()) q.view.reverse(); const line=mk('div','',A),bank=mk('div','',A); line.className='line'; bank.className='bank'; const pick=[]; const go=mk('btn main','これで決める',A); const n=q.a.length; const dr=()=>{ line.innerHTML=pick.length?'':`<em>札を${n}枚、順番に選ぶ${q.x.length?'（使わない札もある）':''}</em>`; pick.forEach((i,k)=>{ const e=mk('chip',esc(q.view[i]),line); e.setAttribute('aria-label',q.view[i]+'を戻す'); e.onclick=()=>{ if(B.busy) return; FX.tap(); pick.splice(k,1); dr() } }); $$('.chip',bank).forEach((e,i)=>e.disabled=pick.includes(i)); go.disabled=pick.length!==n }; q.view.forEach((v,i)=>{ const e=mk('chip',esc(v),bank); e.onclick=()=>{ if(pick.length<n&&!B.busy){ FX.tap(); pick.push(i); dr() } } }); go.onclick=()=>{ const v=pick.map(i=>q.view[i]); const sw=q.a[1]==='＋'?[q.a[2],'＋',q.a[0],...q.a.slice(3)].join('|'):''; judge(v.join('|')===q.a.join('|')||v.join('|')===sw,v.join(q.j||''),go) }; dr(); q._hint=()=>{ pick.length=0; pick.push(q.view.indexOf(q.a[0])); if(n>2) pick.push(q.view.findIndex((v,i)=>v===q.a[1]&&i!==pick[0])); dr() } },
+  n(q,A){ A.className='numpad'; let v=''; const out=mk('div','',A); out.className='out'; const pad=mk('div','',A); pad.className='keys'; const dr=()=>{ out.innerHTML=`<span class="num">${v||'<em>?</em>'}</span>${q.unit||''}`; go.disabled=!/\d/.test(v) }; const put=c=>{ if(B.busy) return; if(c==='⌫') v=v.slice(0,-1); else if(c==='−') v=v[0]==='−'?v.slice(1):'−'+v; else if(v.replace('−','').length<5) v+=c; dr() }; [...'123456789−0⌫'].forEach(c=>{ const e=mk('key',c,pad); if(c==='−') e.setAttribute('aria-label','マイナスを付ける・外す'); if(c==='⌫') e.setAttribute('aria-label','1字消す'); e.onclick=()=>{ FX.tap(); put(c) } }); const go=mk('btn main','これで決める',A); go.onclick=()=>judge(v.replace(/^(−?)0+(?=\d)/,'$1')===q.ans,v+(q.unit||''),go); q._put=put; q._go=()=>go.disabled||go.click(); dr() } };
+const HINT={ c(q){ shuffle($$('.opt').filter(e=>e.dataset.v!==q.a[0])).slice(0,2).forEach(e=>{ e.disabled=true; e.classList.add('gone') }); say('ちがう答えを2つ消した') }, s(q){ say(`正しいものは ${q.y.length}つ`,4000); $('.ty').textContent=`すべて選ぶ（${q.y.length}つ）` }, o(q){ q._hint(); say('はじめの札を置いた') }, n(q){ const a=q.ans; say(`${a[0]==='−'?'マイナスの数。':'プラスの数。'}${a.replace('−','').length}けたで、最後の数字は ${a.slice(-1)}`,5000) } };
+addEventListener('keydown',e=>{ if(scr!=='battle'||$('#dlg').open||!B||e.ctrlKey||e.metaKey||e.altKey) return; const k=e.key; if(B.asking!==undefined){} const sk=$$('.skill'); if(sk.length&&/^[1-5]$/.test(k)&&sk[k-1]) return sk[k-1].click(); if(B.busy) return; const q=B.q; if($('#ans .key')){ if(/^\d$/.test(k)) q._put(k); else if(k==='-') q._put('−'); else if(k==='Backspace') q._put('⌫'); else if(k==='Enter'&&e.target.tagName!=='BUTTON') q._go() } else if(/^[1-9]$/.test(k)){ const o=$$('#ans .opt, #ans .bank .chip')[k-1]; o&&!o.disabled&&o.click() } });
+
+function record(q,ok){ if(ok){ S.ok++; if(!S.lit[q.id]){ S.lit[q.id]=Date.now(); B.newLit++ } const n=S.note[q.id]; if(n&&!n.fix) n.fix=1 } else { S.ng++; const {f,_hint,_put,_go,view,...d}=q; S.note[q.id]={q:d,at:Date.now(),fix:0}; delete S.lit[q.id] } save() }
+async function judge(ok,mine,el){ const b=B,q=b.q; if(b.busy) return; b.busy=true; const fast=performance.now()-b.t0<b.lim; $('.crit')?.classList.add('stop'); $('#hint')&&($('#hint').hidden=true); $$('#ans button').forEach(e=>e.disabled=true); record(q,ok);
+  let line=''; const parts=[];
+  if(ok){ b.ok++; b.combo++; b.best=Math.max(b.best,b.combo); S.best=Math.max(S.best,b.combo); let d=b.dmg; const crit=fast&&b.kind!=='r'; if(crit){ d+=1+(has('horn')?1:0); parts.push('かいしん') } if(b.combo>=(has('star')?2:3)){ d++; parts.push(`${b.combo}連続`) } if(b.charged){ d+=2; parts.push('はね返し') } b.heal=0; if(b.kind==='r'){ b.heal=Math.min(1,b.max-b.hp); b.hp+=b.heal; parts.push('なかなおり') }
+    if(b.last){ d=1; const c=b.cr[q.s]; b.cr[q.s]=c-1 } b.ehp-=d; line=b.last?(b.cr[q.s]?'結晶にひびが入った！':`${TOWER[q.s].n}の結晶がくだけた！`):`${d}ダメージ`; FX.ok(b.combo) }
+  else { b.ng++; b.miss.push(q); b.missF.push(q); if(b.snowman){ b.snowman=false; parts.push('雪だるまが連続を守った') } else b.combo=0; let d=b.charged?2:1; if(b.glove){ b.glove=false; d=0; parts.push('手ぶくろが守ってくれた') } b.hp=Math.max(0,b.hp-d); b.queue.push({q:(({_hint,_put,_go,view,...x})=>x)(q),at:b.tick}); line=d?`♥−${d}`:'ダメージなし'; FX.ng() }
+  $$('#ans .opt').forEach(e=>{ const v=e.dataset.v, r=q.t==='c'?v===q.a[0]:q.y.includes(v); if(r){ e.classList.add('right'); if(q.t==='s'&&e.getAttribute('aria-pressed')!=='true'){ e.classList.add('forgot'); e.insertAdjacentHTML('beforeend','<small>選び忘れ</small>') } } else if(e===el||e.getAttribute('aria-pressed')==='true') e.classList.add('wrong') });
+  const r=document.createElement('div'); r.className='res '+(ok?'ok':'ng'); r.setAttribute('role','status'); r.innerHTML=`<div class="rt"><b>${ok?'✓ 正解！':'おしい！'}</b><span>${[line,...parts].join('・')}</span></div>${ok?'':`<p class="cmp">あなたの答え：${esc(mine)}<br>正しい答え：<b>${esc(ansText(q))}</b></p>`}<p>${esc(q.e)}</p><button class="btn main" id="next">次へ</button>`; const pn=$('#panel'); if(q.t!=='c'&&q.t!=='s') $('#ans').hidden=true; else $('#ans .btn')?.remove(); pn.classList.add('answered'); pn.append(r); $('#next').onclick=()=>{ if(b.go) return; b.go=1; FX.tap(); after() }; focus($('#next')); requestAnimationFrame(()=>{ fit(); r.scrollIntoView({block:'nearest'}) });
+  World.charge(false); b.go=0;
+  b.anim=(async()=>{ if(ok){ if(b.last){ FX.hit(1); await World.hitCrystal(q.s,!b.cr[q.s]) } else { FX.hit(b.kind==='r'?3:b.kind); await World.attack(b.kind==='r'?4:b.kind,parts.includes('かいしん')); } float('enemy',line,'dm'); if(b.heal) float('poro','♥＋1','hl') } else { FX.hurt(); await World.enemyAct(b.last?q.s:b.k,b.charged); float('poro',line,'dm') } if(B===b) hud() })();
+}
+function float(w,t,c){ if(!World.ok) return; const p=World.at(w), e=document.createElement('div'); e.className='float '+c; e.textContent=t; e.style.left=Math.max(70,Math.min(innerWidth-70,p.x))+'px'; e.style.top=Math.max(90,p.y)+'px'; document.body.append(e); const h=e.offsetWidth/2+10; e.style.left=Math.max(h,Math.min(innerWidth-h,p.x))+'px'; setTimeout(()=>e.remove(),1300) }
+async function after(){ const b=B; $('#next')&&($('#next').disabled=true); await b.anim.catch(()=>{}); if(B!==b) return; $('#panel').classList.remove('answered'); hud(); if(b.hp<=0) return rest(); if(b.ehp<=0) return b.last?lastEnd():win(); choose() }
+
+async function win(){ const b=B; FX.win(); const f=b.f; panel(`<p class="msg">${f.n}に 勝った！</p>`); World.joy(); if(has('cocoa')) b.hp=Math.min(b.max,b.hp+2); hud();
+  if(!f.boss){ await World.wait(.7); if(B!==b) return; World.outEnemy(); return giftPick() }
+  const again=S.cleared.includes(b.k); if(!again) S.cleared.push(b.k); S.gifts.push(...b.got.splice(0)); save();
+  talk(f.n,TOWER[b.k].bye,async()=>{ panel('<p class="msg">……</p>'); await World.outEnemy(); if(B!==b) return; FX.win(); await World.showGift(b.k); if(B!==b) return; result(again) },'受け取る') }
+function giftPick(){ const b=B; const L=shuffle(Object.keys(GIFT).filter(k=>!has(k))).slice(0,3); const up=()=>{ b.floor++; floor(false) };
+  if(!L.length){ b.hp=b.max; hud(); return talk('ポロ','クッキーを見つけた！ ♥が全部回復した。',up,'上の階へ') }
+  panel(`<p class="msg">贈り物を1つ選ぼう。ずっと使えるよ。</p><div class="pick">${L.map(k=>`<button class="gift" data-g="${k}"><img src="${IMG['it-'+k]}" alt=""><span><b>${GIFT[k][0]}</b>${GIFT[k][1]}</span></button>`).join('')}</div>`);
+  $$('.gift').forEach(e=>e.onclick=()=>{ const k=e.dataset.g; b.got.push(k); if(k==='sock'){ b.max++; b.hp++ } FX.light(); say(`${GIFT[k][0]}を手に入れた`); up() }) }
+const rate=b=>Math.round(b.ok/Math.max(1,b.ok+b.ng)*100);
+function result(again){ const b=B; const m=[...new Map(b.miss.map(q=>[q.id,q])).values()]; panel(`<div class="result"><p class="lead">${again?'もう一度、登りきった！':`${TOWER[b.k].n}のプレゼントを取り返した！`}</p><dl><div><dt>正答率</dt><dd class="num">${rate(b)}<small>%</small></dd></div><div><dt>最高連続</dt><dd class="num">${b.best}<small>回</small></dd></div><div><dt>新しい明かり</dt><dd class="num">${b.newLit}<small>個</small></dd></div></dl>${m.length?`<details><summary>まちがえた問題を見直す（${m.length}問）</summary><ul class="recs">${m.map(q=>recHtml({q,fix:S.note[q.id]?.fix})).join('')}</ul></details>`:'<p>1問もまちがえなかった。みごと！</p>'}</div><div class="foot"><button class="btn main" id="back">ツリーに明かりをともす</button></div>`); $('#back').onclick=()=>{ B=null; FX.light(); toMap().then(()=>{ if(S.cleared.length===5&&!S.done) say('ツリーのうしろに、氷の城があらわれた！',3600) }) }; focus($('#back')) }
+function rest(){ const b=B; const m=[...new Map(b.missF.map(q=>[q.id,q])).values()].slice(-4); World.charge(false); panel(`<div class="result"><p class="lead">ポロは ひとやすみ。</p><p>あたたかいスープを飲みながら、いまの問題を見直そう。明かりとノートは、そのまま残っている。</p><ul class="recs">${m.map(q=>recHtml({q,fix:S.note[q.id]?.fix})).join('')}</ul></div><div class="foot"><button class="btn" id="rBack">地図にもどる</button><button class="btn main" id="rGo">♥を満タンにして、もう一度</button></div>`); $('#rBack').onclick=()=>{ B=null; toMap() }; $('#rGo').onclick=()=>{ b.hp=b.max; b.combo=0; b.missF=[]; b.last?lastFloor(false):floor(false) } }
+
+/* ---------- 最後の戦い ---------- */
+async function startLast(){ B=newB('last'); B.last=true; used={}; await lastFloor(true) }
+async function lastFloor(fresh){ const b=B; const keep=!fresh; Object.assign(b,{f:{e:'boss-last',n:TOWER.last.boss,h:5.4,boss:true},hints:2+(has('bell')?1:0),glove:has('glove'),snowman:has('snowman'),missF:[],turn:0}); if(!keep){ b.cr=Object.fromEntries(KEYS.map(k=>[k,2])); b.ehp=b.emax=10 } show('battle'); hud(); music('boss'); if(!keep){ panel('<p class="msg">氷のとびらが、ゆっくりひらく……</p>'); FX.page(); await World.goBattle('last','boss-last',5.4,false); if(B!==b) return; World.crystals(); talk(TOWER.last.boss,TOWER.last.hi,()=>talk('ポロ','5つの結晶が、王さまの心をこおらせている。塔で身につけた力で、全部とかそう！',choose,'いくよ')) } else choose() }
+function chooseLast(){ const b=B; b.charged=b.turn%5===0; World.charge(b.charged); panel(`${b.charged?'<p class="warn">⚠ 大ふぶきが来る。まちがえると♥−2。</p>':'<p class="msg">どの結晶をとかす？　1つにつき2回正解でくだける。</p>'}<div class="crystals">${KEYS.map(k=>`<button class="skill s-${k}" data-k="${k}" ${b.cr[k]?'':'disabled'}><b>${TOWER[k].n}</b><span>${b.cr[k]?(b.cr[k]===2?'◆◆':'◆◇'):'✓ とけた'}</span></button>`).join('')}</div>`);
+  $$('.skill').forEach(e=>e.onclick=()=>{ FX.tap(); const k=e.dataset.k; const old=shuffle(Object.values(S.note).filter(n=>n.q.s===k&&!n.fix&&n.q.g<=S.grade&&!used['L'+n.q.id])); if(old.length){ used['L'+old[0].q.id]=1; ask({...old[0].q},2) } else ask(draw(k,b.cr[k]===2?2:3),2) }) }
+async function lastEnd(){ const b=B; music('tree'); panel('<p class="msg">結晶がすべてとけて、ふぶきがやんだ。</p>'); await World.wait(1); if(B!==b) return;
+  talk(TOWER.last.boss,'……あたたかい。わたしはただ、だれかに「メリークリスマス」と言ってほしかったのだ。',()=>{ panel(`<div class="talk"><b>さいごの問題</b><p>ふぶきの王に、なにをわたす？</p></div><div class="choices">${['取り返したプレゼントを1つ','「いっしょにツリーを見よう」という言葉','ポロの赤いマフラー','あたたかいスープ'].map((v,i)=>`<button class="opt" data-i="${i}"><i>${'アイウエ'[i]}</i><span>${v}</span></button>`).join('')}</div>`); $$('.opt').forEach(e=>e.onclick=()=>{ $$('.opt').forEach(x=>x.disabled=true); e.classList.add('right'); FX.win(); World.joy(); S.done=true; S.doneRate=rate(b); save(); setTimeout(()=>{ if(B===b){ B=null; ending() } },1500); say('どれも正解。',1500) }) },'王さまの話を聞く') }
+function ending(){ show('story'); music('ending'); $('#storyImg').src=IMG.story3; $('#storyText').innerHTML='<p>この問題に、まちがいの答えはない。王さまは、はじめて笑った。</p><p>プレゼントは朝までに、ぜんぶの家へ届いた。きみがともした明かりの数だけ、ツリーがかがやいている。メリークリスマス！</p>'; $('#storySkip').hidden=true; $('#storyNext').textContent='ツリーを見に行く'; $('#storyNext').onclick=async()=>{ selT='last'; await toMap(); music('ending'); photo() }; focus($('#storyNext')) }
+
+/* ---------- ツリーの写真 ---------- */
+function photo(){ if(!World.ok) return say('この端末では写真をとれません'); if(scr!=='map') return; const d=dlg(`<h2>${S.done?'きみのクリスマスツリー':'いまのツリー'}</h2><canvas id="pc" width="1080" height="1350" role="img" aria-label="ツリーの写真"></canvas><label class="fld">写真に入れる名前（なくてもよい・本名でなくてよい）<input id="pn" maxlength="12" autocomplete="off" value="${esc(S.name).replace(/"/g,'&quot;')}"></label><div class="row"><button class="btn main" id="ps">写真を保存する</button></div><p class="small">名前と写真は、この端末の中だけで使います。どこにも送りません。</p>`,'wide');
+  const im=World.photo(1080,1080), L=new Image(); const dr=()=>{ const c=$('#pc'); if(!c) return; const x=c.getContext('2d'); x.fillStyle='#f4f1e8'; x.fillRect(0,0,1080,1350); x.drawImage(im,40,40,1000,1000); if(L.width) x.drawImage(L,60,56,L.width*.42,L.height*.42); x.fillStyle='#1b2438'; x.textAlign='center'; x.font='700 54px "Kaisei Decol","Yu Mincho",serif'; x.fillText(S.name?`${S.name}のツリー`:'Merry Christmas',540,1130); x.font='400 34px "BIZ UDPGothic",Meiryo,sans-serif'; x.fillText(`明かり ${litList().length} / ${total()}　取り返したプレゼント ${S.cleared.length} / 5`,540,1200); x.fillText(`正解 ${S.ok}問　最高連続 ${S.best}回　中${S.grade}まで`,540,1256); x.fillStyle='#56607a'; x.font='400 26px "BIZ UDPGothic",Meiryo,sans-serif'; x.fillText('トナカイと5つの塔 2026',540,1312) }; L.onload=dr; L.src=IMG.logo; dr(); document.fonts?.ready.then(dr);
+  $('#pn').oninput=e=>{ S.name=e.target.value.trim(); save(); dr() }; $('#ps').onclick=()=>$('#pc').toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='christmas-tree.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); say('写真を保存した') }) }
+
+/* ---------- 起動 ---------- */
+$('#dlgX').onclick=closeDlg; $('#dlg').addEventListener('click',e=>{ if(e.target===$('#dlg')) closeDlg() });
+$('#logo').src=IMG.logo; $('#titleBg').src=IMG['story2'];
+const dummy=()=>Promise.resolve();
+(async()=>{ try{ if(/[?&]no3d/.test(location.search)) throw 0; await World.init($('#cv'),IMG) }catch(e){ console.warn('3Dなしで動かします',e); document.body.classList.add('flat'); const im=(id,n)=>{ $(id).src=IMG[n]||''; $(id).hidden=!n };
+    window.World={ok:false,walk(){},lights(){},charge(){},crystals(){},stage(x,y,w,h){ for(const i of ['#fP','#fE']) Object.assign($(i).style,{top:'auto',bottom:innerHeight-y-h+12+'px',height:h*.62+'px'}) },pick:()=>null,wait:s=>new Promise(r=>setTimeout(r,s*1000)),joy:dummy,showGift:dummy,attack:dummy,enemyAct:dummy,hitCrystal:dummy,at:()=>({x:0,y:0}),async outEnemy(){ im('#fE') },async goMap(){ $('#flat').style.backgroundImage=`url(${IMG.story2})`; im('#fE'); im('#fP') },async goBattle(k,e){ $('#flat').style.backgroundImage=`url(${IMG['bg-'+k]})`; im('#fE',e); im('#fP','poro') },async nextEnemy(e){ im('#fE',e) }} }
+  $('#load').hidden=true; title(); document.body.dataset.ready=1 })();
+</script></body></html>
